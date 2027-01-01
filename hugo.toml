@@ -1,5 +1,5 @@
 baseURL = "https://strat8-dev.github.io/"
-title = "strat8"
+title = "strat8.dev"
 theme = ["aeo-hugo", "terminal-mono"]
 enableRobotsTXT = true
 enableEmoji = true
@@ -46,17 +46,13 @@ summaryLength = 30
   url = "#research"
   weight = 20
 [[menu.main]]
-  identifier = "about"
-  url = "#about"
-  weight = 30
-[[menu.main]]
   identifier = "blog"
   pageRef = "/blogs"
-  weight = 40
+  weight = 30
 [[menu.main]]
   identifier = "contact"
   url = "#contact"
-  weight = 50
+  weight = 40
 
 [params]
   showScanlines = true       # CRT scanline overlay
@@ -65,23 +61,19 @@ summaryLength = 30
 
   [params.theme]
     # The build-time palette. The nav toggle adds a light mode on top of
-    # whichever palette this is; dark stays the default and the stored
-    # preference wins over the system one.
+    # whichever palette this is; light is the default and a stored
+    # preference wins over it.
     palette = "amber"
 
   [params.navbar]
-    brandName = "strat8"
+    brandName = "strat8.dev"
 
   [params.hero]
-    fuseSubtitle = true      # "strat8 — Development & Research"
+    fuseSubtitle = true      # "strat8.dev — Research & Development"
     latestPosts = 3
 
-    [[params.hero.socialLinks.fontAwesomeIcons]]
-      icon = "fab fa-github"
-      url = "https://github.com/strat8-dev"
-
   [params.footer]
-    copyright = "strat8"
+    copyright = "strat8.dev"
     [params.footer.socialNetworks]
       github = "https://github.com/strat8-dev"
 
@@ -101,35 +93,29 @@ summaryLength = 30
   label = "English"
   locale = "en-US"
   weight = 1
-  title = "strat8"
+  title = "strat8.dev"
 
   [languages.en.params]
-    title = "strat8"
-    description = "strat8 is a software development and research group. We build, we probe, we publish — in development and research partnership with strat8.dev."
+    # Read by the hero's h1, the terminal's whoami and the nav's data-name —
+    # the page's identity. The site title is the fallback; this is the
+    # per-language spelling of it.
+    title = "strat8.dev"
+    description = "strat8.dev is a software research and development group. We build, we probe, we publish."
 
     [languages.en.params.hero]
       intro = ""
-      subtitle = "Development & Research"
+      subtitle = "Research & Development"
       tagline = "We build software, study how it works, and publish what we learn."
-      content = "strat8 is a software development and research group. We ship systems and probe the ideas behind them, working side by side with strat8.dev, our development and research partner."
-
-    [languages.en.params.about]
-      content = """
-strat8 is a software development and research group. We build software end to end — architecture, implementation, release — and we study the problems the build exposes: how systems fail, where models bend, and what the tooling should be doing for us instead of against us.
-
-We are development and research partners with [strat8.dev](https://strat8.dev). The split is a division of labour, not a boundary: research on one side becomes working software on the other, and what we learn in production comes back out as papers and notes. If you want to build with us, read what we are writing, or put a hard problem in front of us, the door is at the [contact](#contact) section below."""
-
-      [languages.en.params.about.skills]
-        enable = true
-        items = ["Python", "Rust", "TypeScript", "Go", "Kubernetes", "PostgreSQL", "Distributed Systems", "ML Systems"]
+      content = "strat8.dev is a software research and development group. We ship systems end to end and probe the ideas behind them — how systems fail, where models bend, and what the tooling should be doing for us. We act as development and research partner to the teams we work with: research on one side becomes working software on the other, and what we learn in production comes back out as papers and notes."
 
     [languages.en.params.projects]
       [[languages.en.params.projects.items]]
         title = "octo"
         repo = "octo"
-        language = "Rust"
+        url = "/projects/octo/"
+        image = "/images/projects/octo.svg"
         tagline = "the in-house control plane"
-        content = "The service mesh and job scheduler that runs the research fleet: multi-tenant, queue-aware, and built so a failed experiment costs minutes of engineer time, not an afternoon. In production on both the strat8 and the strat8.dev stacks."
+        content = "The service mesh and job scheduler that runs the research fleet: multi-tenant, queue-aware, and built so a failed experiment costs minutes of engineer time, not an afternoon."
         badges = ["rust", "tokio", "grpc", "kubernetes"]
         [[languages.en.params.projects.items.links]]
           icon = "fab fa-github"
@@ -137,9 +123,10 @@ We are development and research partners with [strat8.dev](https://strat8.dev). 
       [[languages.en.params.projects.items]]
         title = "lattice"
         repo = "lattice"
-        language = "Python"
+        url = "/projects/lattice/"
+        image = "/images/projects/lattice.svg"
         tagline = "experiment runner for ML research"
-        content = "A small experiment runner that pins everything a result depends on — code, data, environment — into one re-runnable unit, and turns a folder of runs into a queryable history. Born inside the research team; now the way both organisations publish numbers."
+        content = "A small experiment runner that pins everything a result depends on — code, data, environment — into one re-runnable unit, and turns a folder of runs into a queryable history."
         badges = ["python", "fastapi", "sqlite", "docker"]
         [[languages.en.params.projects.items.links]]
           icon = "fab fa-github"
@@ -147,9 +134,10 @@ We are development and research partners with [strat8.dev](https://strat8.dev). 
       [[languages.en.params.projects.items]]
         title = "pulse"
         repo = "pulse"
-        language = "TypeScript"
+        url = "/projects/pulse/"
+        image = "/images/projects/pulse.svg"
         tagline = "observability without a lock-in"
-        content = "Dashboards and alerting for the fleet: traces, latency budgets and burn rates in one view, with a query layer that speaks the same language as the rest of the stack. Open-sourced when the design stabilises."
+        content = "Dashboards and alerting for the fleet: traces, latency budgets and burn rates in one view, with a query layer that speaks the same language as the rest of the stack."
         badges = ["typescript", "react", "clickhouse", "websocket"]
         [[languages.en.params.projects.items.links]]
           icon = "fab fa-github"

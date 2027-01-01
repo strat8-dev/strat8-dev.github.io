@@ -7,7 +7,7 @@
 {{- $contact := partialCached "params-table.html" (dict "value" site.Params.contact "path" "[params.contact]") "contact" site.Language.Lang -}}
 <div class="container">
   <footer class="footer">
-    <span><span class="cmt">&gt;_</span> © {{ now.Year }} {{ $footer.copyright | default site.Params.title }} — {{ partial "t.html" "made_with" }} <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" style="color:inherit">Hugo</a> &amp; <a href="https://github.com/adamsalves/terminal-mono" target="_blank" rel="noopener noreferrer" style="color:inherit">terminal-mono</a></span>
+    <span><span class="cmt">&gt;_</span> © {{ now.Year }} {{ $footer.copyright | default site.Params.title }}</span>
     <div class="social">
       {{ with $social.github }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">github</a>{{ end }}
       {{ with $social.linkedin }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">linkedin</a>{{ end }}

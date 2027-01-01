@@ -3,7 +3,7 @@
 
   <div class="blog-head">
     <div class="section__head">
-      <h2><span class="cmt">//</span> {{ .Title | default (partial "t.html" "tags") | lower }}</h2>
+      <h2>{{ .Title | default (partial "t.html" "tags") | lower }}</h2>
       <div class="rule"></div>
     </div>
     <div class="prompt" style="margin-bottom:6px">{{ partial "t.html" "prompt_tags" }}</div>

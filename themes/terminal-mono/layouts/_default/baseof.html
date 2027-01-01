@@ -4,16 +4,14 @@
 <head>
   {{/* The theme choice is applied before the stylesheet links, which the
       partial below emits, so the first paint is already in the right mode and
-      there is no flash of the other one. Stored preference wins; without one
-      the system's color-scheme preference decides; without that either, the
-      site's dark identity is the default, because every palette block is dark.
-      "dark" is the absence of data-theme, so the only write is the light one.
-      The whole thing is wrapped in try/catch: storage can throw in private
-      mode, and a failure here must cost nothing but the convenience.
+      there is no flash of the other one. Light is the default; a stored
+      "dark" wins over it, and dark is the absence of data-theme, the state
+      every palette block is written for, so the only write that stays is the
+      light one. The whole thing is wrapped in try/catch: storage can throw in
+      private mode, and a failure here must cost nothing but the convenience.
       The key must stay in step with THEME_KEY in js/terminal.js. */}}
   <script>(function(){try{var t=null;try{t=localStorage.getItem('terminal-mono-theme')}catch(e){}
-    if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}
-    if(t==='light'){document.documentElement.setAttribute('data-theme','light')}}catch(e){}})();</script>
+    if(t==='dark'){document.documentElement.removeAttribute('data-theme')}else{document.documentElement.setAttribute('data-theme','light')}}catch(e){}})();</script>
   {{ partial "head.html" . }}
 </head>
 <body>
