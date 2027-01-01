@@ -6,7 +6,6 @@
       <h2>{{ .Title | default (partial "t.html" "blog") | lower }}</h2>
       <div class="rule"></div>
     </div>
-    <div class="prompt" style="margin-bottom:6px">{{ partial "t.html" "prompt_blog_posts" }}</div>
     {{ with .Content }}<div class="blog-head__intro">{{ . }}</div>
     {{ else }}<p>{{ partial "t.html" "blog_intro" }}</p>{{ end }}
   </div>
