@@ -1,0 +1,6 @@
+baseURL = "https://strat8-dev.github.io/"
+title = "strat8"
+theme = ["aeo-hugo", "terminal-mono"]
+
+[params.theme]
+  palette = "amber"
