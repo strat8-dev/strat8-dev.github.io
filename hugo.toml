@@ -1,6 +1,185 @@
 baseURL = "https://strat8-dev.github.io/"
 title = "strat8"
 theme = ["aeo-hugo", "terminal-mono"]
+enableRobotsTXT = true
+enableEmoji = true
+summaryLength = 30
 
-[params.theme]
-  palette = "amber"
+# ── AEO output formats (aeo-hugo) ─────────────────────────────────────────
+# Hugo does not merge a component's [outputs], so the consuming site names the
+# formats it wants, restating RSS so the feed keeps existing:
+#
+#   /llms.txt        the index — what the site is, and every post as a link
+#   /llms-full.txt   the content behind those links, in one file
+#   …/index.md       each page's markdown twin, published next to its HTML
+[outputs]
+  home = ["HTML", "RSS", "LLMS", "LLMSFULL"]
+  page = ["HTML", "MARKDOWN"]
+
+[pagination]
+  pagerSize = 5
+
+[taxonomies]
+  tag = "tags"
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    noClasses = false
+    lineNos = false
+    tabWidth = 2
+    guessSyntax = true
+
+# ============================================================
+#  Nav menu — the order of the nav links AND the order the home
+#  page renders its sections in. The blog is the one entry that
+#  is a real page (the section at /blogs/); the rest are anchors
+#  on the home page that the links jump to.
+# ============================================================
+[[menu.main]]
+  identifier = "projects"
+  url = "#projects"
+  weight = 10
+[[menu.main]]
+  identifier = "research"
+  url = "#research"
+  weight = 20
+[[menu.main]]
+  identifier = "about"
+  url = "#about"
+  weight = 30
+[[menu.main]]
+  identifier = "blog"
+  pageRef = "/blogs"
+  weight = 40
+[[menu.main]]
+  identifier = "contact"
+  url = "#contact"
+  weight = 50
+
+[params]
+  showScanlines = true       # CRT scanline overlay
+  readingProgress = true     # reading-progress bar on posts
+  terminalUser = "strat8@dev"
+
+  [params.theme]
+    # The build-time palette. The nav toggle adds a light mode on top of
+    # whichever palette this is; dark stays the default and the stored
+    # preference wins over the system one.
+    palette = "amber"
+
+  [params.navbar]
+    brandName = "strat8"
+
+  [params.hero]
+    fuseSubtitle = true      # "strat8 — Development & Research"
+    latestPosts = 3
+
+    [[params.hero.socialLinks.fontAwesomeIcons]]
+      icon = "fab fa-github"
+      url = "https://github.com/strat8-dev"
+
+  [params.footer]
+    copyright = "strat8"
+    [params.footer.socialNetworks]
+      github = "https://github.com/strat8-dev"
+
+# ── AEO (aeo-hugo) ────────────────────────────────────────────────────────
+[params.aeo]
+  allowIndexing = true
+  allowAI = true
+  allowTraining = true
+  [params.aeo.publisher]
+    type = "Organization"
+    sameAs = ["https://github.com/strat8-dev", "https://strat8.dev"]
+
+# ============================================================
+#  English (default) — text is illustrative; swap in your data.
+# ============================================================
+[languages.en]
+  label = "English"
+  locale = "en-US"
+  weight = 1
+  title = "strat8"
+
+  [languages.en.params]
+    title = "strat8"
+    description = "strat8 is a software development and research group. We build, we probe, we publish — in development and research partnership with strat8.dev."
+
+    [languages.en.params.hero]
+      intro = ""
+      subtitle = "Development & Research"
+      tagline = "We build software, study how it works, and publish what we learn."
+      content = "strat8 is a software development and research group. We ship systems and probe the ideas behind them, working side by side with strat8.dev, our development and research partner."
+
+    [languages.en.params.about]
+      content = """
+strat8 is a software development and research group. We build software end to end — architecture, implementation, release — and we study the problems the build exposes: how systems fail, where models bend, and what the tooling should be doing for us instead of against us.
+
+We are development and research partners with [strat8.dev](https://strat8.dev). The split is a division of labour, not a boundary: research on one side becomes working software on the other, and what we learn in production comes back out as papers and notes. If you want to build with us, read what we are writing, or put a hard problem in front of us, the door is at the [contact](#contact) section below."""
+
+      [languages.en.params.about.skills]
+        enable = true
+        items = ["Python", "Rust", "TypeScript", "Go", "Kubernetes", "PostgreSQL", "Distributed Systems", "ML Systems"]
+
+    [languages.en.params.projects]
+      [[languages.en.params.projects.items]]
+        title = "octo"
+        repo = "octo"
+        language = "Rust"
+        tagline = "the in-house control plane"
+        content = "The service mesh and job scheduler that runs the research fleet: multi-tenant, queue-aware, and built so a failed experiment costs minutes of engineer time, not an afternoon. In production on both the strat8 and the strat8.dev stacks."
+        badges = ["rust", "tokio", "grpc", "kubernetes"]
+        [[languages.en.params.projects.items.links]]
+          icon = "fab fa-github"
+          url = "https://github.com/strat8-dev"
+      [[languages.en.params.projects.items]]
+        title = "lattice"
+        repo = "lattice"
+        language = "Python"
+        tagline = "experiment runner for ML research"
+        content = "A small experiment runner that pins everything a result depends on — code, data, environment — into one re-runnable unit, and turns a folder of runs into a queryable history. Born inside the research team; now the way both organisations publish numbers."
+        badges = ["python", "fastapi", "sqlite", "docker"]
+        [[languages.en.params.projects.items.links]]
+          icon = "fab fa-github"
+          url = "https://github.com/strat8-dev"
+      [[languages.en.params.projects.items]]
+        title = "pulse"
+        repo = "pulse"
+        language = "TypeScript"
+        tagline = "observability without a lock-in"
+        content = "Dashboards and alerting for the fleet: traces, latency budgets and burn rates in one view, with a query layer that speaks the same language as the rest of the stack. Open-sourced when the design stabilises."
+        badges = ["typescript", "react", "clickhouse", "websocket"]
+        [[languages.en.params.projects.items.links]]
+          icon = "fab fa-github"
+          url = "https://github.com/strat8-dev"
+
+    [languages.en.params.research]
+      [[languages.en.params.research.items]]
+        slug = "latency-budgets"
+        kind = "whitepaper"
+        year = "2026"
+        title = "Latency Budgets for Agentic Pipelines"
+        tagline = "what a request really costs when it fans out"
+        content = "A worked method for budgeting and observing end-to-end latency when a single request fans out into many model calls, retries and tool executions. Includes a reference implementation and the failure modes that break naive p95 accounting."
+      [[languages.en.params.research.items]]
+        slug = "small-models-long-horizon"
+        kind = "research note"
+        year = "2026"
+        title = "Small Models on Long-Horizon Tasks"
+        tagline = "where the small models actually bend"
+        content = "An evaluation of small open-weight models across tasks that run for minutes rather than milliseconds. We chart where cost per useful action beats the frontier models — and where it silently does not."
+      [[languages.en.params.research.items]]
+        slug = "reproducible-research"
+        kind = "whitepaper"
+        year = "2025"
+        title = "Reproducible ML Research as a Build Problem"
+        tagline = "treat the notebook like a source tree"
+        content = "Our internal standard for research that a person who was not there can re-run: pinned environments, sealed data, and a diff-able record of every decision. Written so a two-person team can adopt it on a Tuesday."
+
+    [languages.en.params.contact]
+      title = "Let's talk?"
+      content = "Our inbox is always open. Whether you want to build with us, read what we are writing, or put a hard problem in front of us, we will do our best to get back to you."
+      btnName = "send email"
+      btnLink = "mailto:hello@strat8.dev"

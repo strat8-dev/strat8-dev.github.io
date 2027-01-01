@@ -258,6 +258,77 @@
   --danger:#ff7a6b;
   --code-key:#ededed; --code-type:#b8b8b8; --code-str:#949494; --code-num:#cccccc;
 }
+
+/* Light mode. The palettes above are the build-time identity of a site and
+   stay dark-only; the light set is a runtime choice the visitor makes with the
+   nav toggle, written to data-theme on <html> by the inline script in
+   baseof.html before the first paint and by terminal.js on click.
+
+   A light palette restates every color token of its dark twin with the ground
+   inverted: the accent must survive on a light ground, so it darkens to a
+   tone that keeps ~4.5:1 against --bg (it is a link color, not a decoration),
+   and --accent-dim stays a mid tone because it draws prompts and comments at
+   small sizes. The derived tokens (--nav-bg, --card-dots, …) are color-mixes
+   of --bg and --accent, so they follow a light palette with no restatement. */
+:root[data-palette="lime"][data-theme="light"]{
+  --bg:#f4f6f0; --surface:#fcfdf9; --surface-2:#edf0e6; --surface-3:#f1f4eb;
+  --border:#c2ccb7; --border-soft:#d1d9c6; --border-faint:#dbe1d2;
+  --text:#22261d; --muted:#5d6452; --muted-2:#676e5b; --dim:#7a816e; --dim-2:#77815f;
+  --soft:#3e4438; --prose:#444b3e;
+  --accent:#3f6b00; --accent-dim:#5d7a2e;
+  --danger:#c0392b;
+  --code-key:#3563c9; --code-type:#1f7a8c; --code-str:#8a6d14; --code-num:#a3552b;
+}
+:root[data-palette="amber"][data-theme="light"]{
+  --bg:#faf6ee; --surface:#fffdf8; --surface-2:#f5eee1; --surface-3:#f8f2e8;
+  --border:#d9c9a8; --border-soft:#e4d9c3; --border-faint:#ede4d3;
+  --text:#2a2317; --muted:#6d604b; --muted-2:#776a53; --dim:#8b7e67; --dim-2:#7f7259;
+  --soft:#4b4130; --prose:#504636;
+  --accent:#9a5b00; --accent-dim:#8a6a2f;
+  --danger:#c03a1f;
+  --code-key:#96497a; --code-type:#47804b; --code-str:#8a6d14; --code-num:#a3552b;
+}
+:root[data-palette="cyberpunk"][data-theme="light"]{
+  --bg:#f5f3fa; --surface:#fdfcfe; --surface-2:#ede8f5; --surface-3:#f2eef8;
+  --border:#c7bae0; --border-soft:#d4c9e8; --border-faint:#e0d8ee;
+  --text:#231d33; --muted:#5e547a; --muted-2:#675d83; --dim:#7b7198; --dim-2:#756a92;
+  --soft:#413859; --prose:#473e63;
+  --accent:#b0189a; --accent-dim:#0f7f97;
+  --danger:#d43d4a;
+  --code-key:#7d4fd4; --code-type:#0f7f97; --code-str:#5f7a14; --code-num:#c2410c;
+}
+:root[data-palette="ice"][data-theme="light"]{
+  --bg:#f2f6f8; --surface:#fbfdfe; --surface-2:#e8eff3; --surface-3:#edf3f6;
+  --border:#b7c9d3; --border-soft:#c5d3dc; --border-faint:#d5e0e7;
+  --text:#1b242b; --muted:#4f6270; --muted-2:#586a7a; --dim:#6e8090; --dim-2:#6b8496;
+  --soft:#33424e; --prose:#3a4a57;
+  --accent:#0072b0; --accent-dim:#2a6f8f;
+  --danger:#d43d4a;
+}
+:root[data-palette="mono"][data-theme="light"]{
+  --bg:#f4f4f4; --surface:#fcfcfc; --surface-2:#ebebeb; --surface-3:#f0f0f0;
+  --border:#cccccc; --border-soft:#d6d6d6; --border-faint:#e2e2e2;
+  --text:#1c1c1c; --muted:#565656; --muted-2:#5f5f5f; --dim:#707070; --dim-2:#787878;
+  --soft:#383838; --prose:#404040;
+  --accent:#141414; --accent-dim:#5c5c5c;
+  --danger:#d43d4a;
+  --code-key:#2f2f2f; --code-type:#555555; --code-str:#6a6a6a; --code-num:#454545;
+}
+
+/* The few fixed values that assume a dark ground. The white scanlines become a
+   faint dark veil, the body's dot grid flips polarity, and the two big shadows
+   soften: a 40%-black shadow on a near-white card reads as a smudge. */
+html[data-theme="light"] body{
+  background-image:
+    radial-gradient(circle at 50% 0%, var(--body-wash), transparent 38%),
+    radial-gradient(circle at 1px 1px, rgba(0,0,0,.02) 1px, transparent 0);
+}
+html[data-theme="light"] .scanlines{
+  background:repeating-linear-gradient(180deg, rgba(0,0,0,.018) 0, rgba(0,0,0,.018) 1px, transparent 1px, transparent 3px);
+}
+html[data-theme="light"] .term{box-shadow:0 20px 60px rgba(0,0,0,.12)}
+html[data-theme="light"] .card:hover,html[data-theme="light"] .card:focus-visible{box-shadow:0 14px 34px rgba(0,0,0,.12)}
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
@@ -305,6 +376,19 @@ a{color:inherit}
 .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .hamburger.open span:nth-child(2){opacity:0}
 .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* The theme toggle sits in the bar at every width: .nav__links is what the
+   mobile breakpoint hides, and this is a separate item, so the menu never
+   loses its only way to the light set. The icon names the theme you are
+   leaving, which is the one the bar currently shows — the sun in dark mode,
+   the moon in light — so the control reads as a switch, not a destination. */
+.theme-toggle{display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px;
+  margin-left:14px; background:transparent; border:1px solid var(--border); border-radius:8px;
+  color:var(--muted-2); cursor:pointer; padding:0; transition:color .18s, border-color .18s;}
+.theme-toggle:hover,.theme-toggle:focus-visible{color:var(--accent); border-color:var(--accent)}
+.theme-toggle svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.theme-toggle .icon-moon{display:none}
+html[data-theme="light"] .theme-toggle .icon-sun{display:none}
+html[data-theme="light"] .theme-toggle .icon-moon{display:block}
 .mobile-menu{display:none; flex-direction:column; border-top:1px solid var(--border-soft); background:var(--menu-bg); padding:6px 18px 14px}
 .mobile-menu.open{display:flex}
 .mobile-menu a{text-decoration:none; color:var(--soft); font-size:15px; padding:13px 2px; border-bottom:1px solid var(--border-faint)}

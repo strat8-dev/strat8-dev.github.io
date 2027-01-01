@@ -5,6 +5,8 @@
 other = "sobre"
 [projects]
 other = "projetos"
+[research]
+other = "pesquisa"
 [experience]
 other = "experiência"
 [contact]
@@ -19,6 +21,8 @@ other = "tags"
 other = "Pular para o conteúdo"
 [menu_open]
 other = "Abrir menu"
+[theme_toggle]
+other = "Alternar entre tema claro e escuro"
 [aria_terminal]
 other = "Terminal de apresentação"
 [aria_pagination]
@@ -37,6 +41,12 @@ other = "ver projetos"
 other = "repositórios em destaque"
 [prompt_projects]
 other = "$ ls ~/projetos --featured"
+
+# pesquisa
+[research_note]
+other = "artigos e whitepapers"
+[prompt_research]
+other = "$ ls ~/research --papers"
 [link_code]
 other = "código"
 [link_site]

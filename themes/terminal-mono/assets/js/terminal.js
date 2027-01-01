@@ -1,10 +1,53 @@
 /* ============================================================
    Terminal Mono — vanilla JS, no dependencies:
-   hamburger menu, reading-progress bar and the hero typewriter
-   effect. Respects prefers-reduced-motion.
+   theme toggle, hamburger menu, reading-progress bar and the
+   hero typewriter effect. Respects prefers-reduced-motion.
    ============================================================ */
 (function () {
   'use strict';
+
+  /* ---- theme toggle (light/dark) ----
+     baseof.html's inline script already applied the stored preference (or the
+     system one, when there is no stored one) before first paint, so what is on
+     <html> right now is always the right starting state. The click only has to
+     flip it and remember it. "dark" is the absence of the attribute, which is
+     the state every palette block is written for; "light" is a marker.
+     THEME_KEY must stay in step with the inline script in baseof.html. */
+  var THEME_KEY = 'terminal-mono-theme';
+  var toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    var root = document.documentElement;
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    var applyTheme = function (name, persist) {
+      if (name === 'light') {
+        root.setAttribute('data-theme', 'light');
+      } else {
+        root.removeAttribute('data-theme');
+      }
+      if (persist) {
+        try { localStorage.setItem(THEME_KEY, name); } catch (e) { /* private mode */ }
+      }
+      /* The meta was rendered for the palette's dark ground; after a flip it is
+         whatever --bg computes to now, so read it off the live element rather
+         than keeping a second table of grounds in this file. */
+      if (themeMeta && window.getComputedStyle) {
+        var bg = window.getComputedStyle(root).getPropertyValue('--bg').trim();
+        if (bg) themeMeta.setAttribute('content', bg);
+      }
+      /* The prefix comes from the template, which is the one place a consuming
+         site can translate the label without forking this file. */
+      var prefix = toggle.dataset.switchLabel || 'Switch to ';
+      var to = name === 'light' ? 'dark' : 'light';
+      toggle.setAttribute('aria-label', prefix + to + ' theme');
+    };
+    toggle.addEventListener('click', function () {
+      applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
+    });
+    /* Runs once on load to put the accurate label on the button the template
+       shipped a generic one for. No persistence: the state came from storage
+       or the system and is already on <html>. */
+    applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark', false);
+  }
 
   /* ---- hamburger menu (mobile) ---- */
   var burger = document.getElementById('hamburger');
