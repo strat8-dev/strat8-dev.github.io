@@ -22,7 +22,7 @@
 {{- $hasMenu := or $entries (gt (len hugo.Sites) 1) -}}
 <nav class="nav">
   <div class="nav__inner">
-    <a class="brand" href="{{ $home }}"><b>&gt;_</b> {{ $navbar.brandName | default site.Params.title }}<span class="cursor" aria-hidden="true">_</span></a>
+    <a class="brand" href="{{ $home }}"><b>&gt;</b> {{ $navbar.brandName | default site.Params.title }}<span class="cursor" aria-hidden="true">_</span></a>
 
     <div class="nav__links">
       {{- partial "nav-links.html" $links }}
