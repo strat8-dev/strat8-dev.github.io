@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500">
+  <defs>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffffff" opacity="0.025"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="46%" r="60%">
+      <stop offset="0%" stop-color="#ffb000" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#ffb000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="500" fill="#0c0906"/>
+  <rect width="1200" height="500" fill="url(#glow)"/>
+  <!-- grid -->
+  <g stroke="#1d150c" stroke-width="1">
+    <path d="M150 0 V500 M300 0 V500 M450 0 V500 M600 0 V500 M750 0 V500 M900 0 V500 M1050 0 V500"/>
+    <path d="M0 125 H1200 M0 250 H1200 M0 375 H1200"/>
+  </g>
+  <!-- faint echo trace -->
+  <g fill="none" stroke="#6b4406" stroke-width="1.5" opacity="0.7">
+    <path d="M60 320 C 200 240, 300 380, 440 300 S 680 160, 820 260 S 1050 330, 1150 250"/>
+  </g>
+  <!-- main trace: glow pass then core -->
+  <path d="M60 270 C 210 150, 330 350, 480 240 S 720 90, 870 210 S 1080 280, 1150 190"
+        fill="none" stroke="#ffb000" stroke-width="9" opacity="0.25" filter="url(#soft)"/>
+  <path d="M60 270 C 210 150, 330 350, 480 240 S 720 90, 870 210 S 1080 280, 1150 190"
+        fill="none" stroke="#ffb000" stroke-width="3"/>
+  <!-- sample points on the trace -->
+  <g fill="#ffb000">
+    <circle cx="60" cy="270" r="5"/>
+    <circle cx="480" cy="240" r="6"/>
+    <circle cx="870" cy="210" r="6"/>
+    <circle cx="1150" cy="190" r="5"/>
+  </g>
+  <g fill="none" stroke="#ffb000" opacity="0.35">
+    <circle cx="480" cy="240" r="16" stroke-width="1.5"/>
+    <circle cx="870" cy="210" r="15" stroke-width="1.5"/>
+  </g>
+  <!-- stray dots -->
+  <g fill="#8a5a00">
+    <circle cx="180" cy="90" r="2.5"/>
+    <circle cx="560" cy="120" r="2.5"/>
+    <circle cx="760" cy="330" r="2.5"/>
+    <circle cx="1020" cy="120" r="2.5"/>
+    <circle cx="340" cy="420" r="2.5"/>
+  </g>
+  <rect width="1200" height="500" fill="url(#scan)"/>
+</svg>
