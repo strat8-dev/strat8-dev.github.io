@@ -107,8 +107,8 @@ summaryLength = 30
     [languages.en.params.hero]
       intro = ""
       subtitle = "Research & Development"
-      tagline = "We build software, study how it works, and publish what we learn."
-      content = "strat8.dev is a software research and development group. We ship systems end to end and probe the ideas behind them — how systems fail, where models bend, and what the tooling should be doing for us. We act as development and research partner to the teams we work with: research on one side becomes working software on the other, and what we learn in production comes back out as papers and notes."
+      tagline = "We love research that helps people."
+      content = "strat8.dev is a research and development group driven by science and AI. We study hard problems and build working systems around them, partnering with teams to turn research into products."
 
     [languages.en.params.projects]
       [[languages.en.params.projects.items]]
