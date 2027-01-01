@@ -89,7 +89,6 @@
   var role = d.role || '';
   var loc = d.loc || '';
   var stack = d.stack || '';
-  var projects = d.projects || '';
 
   /* The five colors the script paints with, named rather than spelled. These
      go straight into a style= attribute, so `var(--accent-dim)` is a value the
@@ -127,9 +126,21 @@
     segs.push(s(prompt, C.prompt), s(':~$ ', C.sep), s('cat stack.txt\n', C.cmd),
       s(stack + '\n\n', C.out2));
   }
-  if (projects) {
-    segs.push(s(prompt, C.prompt), s(':~$ ', C.sep), s('ls projects/\n', C.cmd),
-      s(projects + '\n\n', C.out2));
+  /* JSON like data-posts: each entry is a filename paired with the page URL the
+     card below it links to, so the listing is links, and the "skip the command
+     when empty" rule stands as before — only an empty array skips it. */
+  var projects = [];
+  try { projects = JSON.parse(d.projects || '[]'); } catch (e) { projects = []; }
+  if (!Array.isArray(projects)) projects = [];
+  if (projects.length) {
+    segs.push(s(prompt, C.prompt), s(':~$ ', C.sep), s('ls projects/\n', C.cmd));
+    projects.forEach(function (p, i) {
+      /* The gaps are their own segments: a link must never swallow the spaces
+         around it, the rule the blog listing keeps with its newlines. */
+      if (i) segs.push(s('   ', C.out2));
+      segs.push(s(p.f, C.out1, p.u));
+    });
+    segs.push(s('\n\n', C.out2));
   }
 
   /* The blog listing, when the site has posts. data-posts is JSON rather than a

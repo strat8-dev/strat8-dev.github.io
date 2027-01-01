@@ -12,8 +12,6 @@
       <h2>{{ partial "t.html" "projects" }}</h2>
       <div class="rule"></div>
     </div>
-    <div class="prompt">{{ partial "t.html" "prompt_projects" }}</div>
-
     <div class="stack">
       {{ range $items }}
         {{- /* title and content reach urlize and markdownify, both of which cast
@@ -45,11 +43,6 @@
             <div class="card__title"><a href="{{ partial "asset-path.html" $page | relURL }}">{{ .title }}</a></div>
             {{ with .tagline }}<div class="card__tagline">// {{ . }}</div>{{ end }}
             <p class="card__desc">{{ $content | markdownify }}</p>
-            {{ with .badges }}
-            <div class="hashtags">
-              {{ range . }}<span>#{{ . }}</span>{{ end }}
-            </div>
-            {{ end }}
             <div class="links">
               {{- $featuredLink := "" -}}
               {{ with .featured }}{{ $featuredLink = .link }}<a href="{{ .link }}" target="_blank" rel="noopener noreferrer">→ {{ .name | lower }}</a>{{ end }}

@@ -490,8 +490,8 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:block}
 /* flex-wrap, not grid: the bar always takes its own full-width row, and a
    card with an image gets text left / image right from the same two rules
    that give an image-less card the exact block layout it had before. */
-.card{border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--surface); transition:all .2s; display:flex; flex-wrap:wrap; align-items:stretch; text-decoration:none; color:inherit}
-.card:hover,.card:focus-visible{border-color:var(--accent); transform:translateY(-3px); box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.card{position:relative; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--surface); transition:all .2s; display:flex; flex-wrap:wrap; align-items:stretch; text-decoration:none; color:inherit}
+.card:hover,.card:focus-visible,.card:focus-within{border-color:var(--accent); transform:translateY(-3px); box-shadow:0 14px 34px rgba(0,0,0,.4)}
 .card__bar{flex:1 1 100%; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 18px; border-bottom:1px solid var(--border-soft); background:var(--surface-2)}
 /* min-width:0 lets the path shrink below its content so the ellipsis can apply:
    post names come from titles, which run long enough to wrap into the reading
@@ -516,8 +516,14 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:block}
   .card__image{order:0; flex:1 1 100%; border-bottom:1px solid var(--border-soft)}
   .card__image img{height:auto; border-left:0}
 }
+/* The title anchor is the card's link: ::after stretches its click target
+   across the whole card (it positions against .card), so any spot on the card
+   opens the page. The banner and the github row are real links as well, so
+   they sit above the stretch. */
 .card__title a{color:inherit; text-decoration:none; transition:color .18s}
+.card__title a::after{content:""; position:absolute; inset:0; z-index:1}
 .card__title a:hover,.card__title a:focus-visible{color:var(--accent)}
+.card__image,.links{position:relative; z-index:2}
 .card__tagline{font-size:13.5px; color:var(--accent-dim); margin-bottom:14px}
 .card__desc{font-size:14.5px; line-height:1.7; color:var(--muted); margin:0 0 18px; max-width:760px}
 .card__desc em{color:var(--soft); font-style:normal}

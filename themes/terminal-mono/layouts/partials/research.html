@@ -3,7 +3,7 @@
 
        The same shape as projects.html, with two differences of substance:
        the slug is the entry's identity (a whitepaper has no repository to
-       stand in for it), and the meta carries kind and year rather than a
+       stand in for it), and the meta carries the kind rather than a
        language dot picked by name matching. */ -}}
 {{- $research := partialCached "params-table.html" (dict "value" site.Params.research "path" "[params.research]") "research" site.Language.Lang -}}
 {{- $items := partialCached "params-list.html" (dict "value" $research.items "path" "[params.research] items" "maps" true) "research.items" site.Language.Lang -}}
@@ -13,8 +13,6 @@
       <h2>{{ partial "t.html" "research" }}</h2>
       <div class="rule"></div>
     </div>
-    <div class="prompt">{{ partial "t.html" "prompt_research" }}</div>
-
     <div class="stack">
       {{ range $items }}
         {{- /* title and content reach urlize and markdownify, both of which cast
@@ -33,12 +31,11 @@
         {{- if not $page }}{{ $page = printf "/research/%s/" $slug }}{{ end -}}
         {{- $meta := slice -}}
         {{- with .kind -}}{{- $meta = $meta | append . -}}{{- end -}}
-        {{- with .year -}}{{- $meta = $meta | append . -}}{{- end -}}
         <article class="card">
           <div class="card__bar">
             <div class="card__meta-left">
               <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-              <span class="card__path">~/research/{{ $slug }}</span>
+              <span class="card__path">~/{{ $slug }}</span>
             </div>
             {{ with $meta }}<div class="card__meta"><span class="lang-dot" style="background:var(--accent-dim)"></span>{{ delimit . " · " }}</div>{{ end }}
           </div>

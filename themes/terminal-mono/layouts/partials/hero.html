@@ -97,16 +97,22 @@
 {{- end -}}
 {{- $projectsOut := "" -}}
 {{- if $hasProjects -}}
-  {{- $names := slice -}}
+  {{- $entries := slice -}}
   {{- range $projectItems -}}
     {{- /* Same guard projects.html puts on the same param, and deliberately the
            same warning text: the terminal lists the repositories the cards below
            render, so a mistyped title is one mistake, not two. */ -}}
     {{- $named := printf "%v" (or .repo "<unnamed>") -}}
     {{- $title := partial "params-scalar.html" (dict "value" .title "path" (printf "[params.projects] items %q title" $named)) -}}
-    {{- $names = $names | append (printf "%s/" (.repo | default (urlize $title))) -}}
+    {{- $repo := .repo | default (urlize $title) -}}
+    {{- /* A JSON entry per repository, the shape data-posts uses: the listing
+           is links, and the URL is the one the card resolves to, so terminal
+           and card cannot point at different pages. */ -}}
+    {{- $page := .url -}}
+    {{- if not $page }}{{ $page = printf "/projects/%s/" $repo }}{{ end -}}
+    {{- $entries = $entries | append (dict "f" (printf "%s/" $repo) "u" $page) -}}
   {{- end -}}
-  {{- $projectsOut = delimit $names "   " -}}
+  {{- if $entries }}{{- $projectsOut = jsonify $entries -}}{{- end -}}
 {{- end -}}
 {{- /* The newest posts, listed by the terminal's `ls ~/blog --latest`. Empty when
        the language has no posts, so the command is skipped entirely rather than
