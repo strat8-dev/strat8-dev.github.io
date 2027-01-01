@@ -108,8 +108,7 @@ summaryLength = 30
       intro = ""
       subtitle = "Research & Development"
       tagline = "We love research that helps people."
-      content = "strat8.dev is a research and development group driven by science and AI. We study hard problems and build working systems around them, partnering with teams to turn research into products."
-
+      content = "strat8.dev is a research and development group driven by science and AI. We study hard problems, build working systems around them and turn research into things people can use."
     [languages.en.params.projects]
       [[languages.en.params.projects.items]]
         title = "octo"
