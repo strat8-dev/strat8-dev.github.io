@@ -487,9 +487,12 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:block}
 
 /* cards (projects + posts) */
 .stack{display:flex; flex-direction:column; gap:18px}
-.card{border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--surface); transition:all .2s; display:block; text-decoration:none; color:inherit}
+/* flex-wrap, not grid: the bar always takes its own full-width row, and a
+   card with an image gets text left / image right from the same two rules
+   that give an image-less card the exact block layout it had before. */
+.card{border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--surface); transition:all .2s; display:flex; flex-wrap:wrap; align-items:stretch; text-decoration:none; color:inherit}
 .card:hover,.card:focus-visible{border-color:var(--accent); transform:translateY(-3px); box-shadow:0 14px 34px rgba(0,0,0,.4)}
-.card__bar{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 18px; border-bottom:1px solid var(--border-soft); background:var(--surface-2)}
+.card__bar{flex:1 1 100%; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 18px; border-bottom:1px solid var(--border-soft); background:var(--surface-2)}
 /* min-width:0 lets the path shrink below its content so the ellipsis can apply:
    post names come from titles, which run long enough to wrap into the reading
    time on a narrow card. Nothing is lost — the title is the card's heading. */
@@ -498,16 +501,21 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:block}
 .card__meta{display:flex; align-items:center; gap:7px; font-size:11.5px; color:var(--muted-2)}
 .card__time{font-size:11.5px; color:var(--muted-2); flex-shrink:0}
 .lang-dot{width:9px; height:9px; border-radius:50%; flex-shrink:0}
-.card__body{padding:22px 24px}
+.card__body{flex:1 1 340px; min-width:0; padding:22px 24px}
 .card__title{font-size:22px; font-weight:700; margin-bottom:6px}
-/* The banner sits between the bar and the body, edge to edge: the card already
-   clips its corners, so the image needs no radius of its own, and a bottom
-   rule separates it from the text the way the bar is separated from it. The
-   whole banner is a link target, but the keyboard reaches the title anchor,
-   so the image stays out of the tab order and carries no alt text — the card
-   says the project's name a line below. */
-.card__image{display:block}
-.card__image img{display:block; width:100%; height:auto; border-bottom:1px solid var(--border-soft)}
+/* The banner sits on the right of the card, full height: order:2 puts it
+   after the body in the flex order even though it comes first in the markup,
+   and the cover crop fills whatever height the text column needs. On a narrow
+   card it wraps back to a full-width strip above the text. The whole banner is
+   a link target, but the keyboard reaches the title anchor, so the image stays
+   out of the tab order and carries no alt text — the card says the project's
+   name a line below. */
+.card__image{order:2; flex:0 0 300px; display:flex}
+.card__image img{display:block; width:100%; height:100%; object-fit:cover; border-left:1px solid var(--border-soft)}
+@media (max-width:760px){
+  .card__image{order:0; flex:1 1 100%; border-bottom:1px solid var(--border-soft)}
+  .card__image img{height:auto; border-left:0}
+}
 .card__title a{color:inherit; text-decoration:none; transition:color .18s}
 .card__title a:hover,.card__title a:focus-visible{color:var(--accent)}
 .card__tagline{font-size:13.5px; color:var(--accent-dim); margin-bottom:14px}

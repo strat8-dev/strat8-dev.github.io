@@ -25,6 +25,12 @@
         {{- $named = printf "%v" (or .slug $title "<unnamed>") -}}
         {{- $content := partial "params-scalar.html" (dict "value" .content "path" (printf "[params.research] items %q content" $named)) -}}
         {{- $slug := .slug | default (urlize $title) -}}
+        {{- /* The card opens the paper's own page the way a project card opens
+               the repository's: derived from the slug the way the terminal
+               derives its listing, an explicit url winning the way it does in
+               projects.html. */ -}}
+        {{- $page := .url -}}
+        {{- if not $page }}{{ $page = printf "/research/%s/" $slug }}{{ end -}}
         {{- $meta := slice -}}
         {{- with .kind -}}{{- $meta = $meta | append . -}}{{- end -}}
         {{- with .year -}}{{- $meta = $meta | append . -}}{{- end -}}
@@ -37,7 +43,7 @@
             {{ with $meta }}<div class="card__meta"><span class="lang-dot" style="background:var(--accent-dim)"></span>{{ delimit . " · " }}</div>{{ end }}
           </div>
           <div class="card__body">
-            <div class="card__title">{{ .title }}</div>
+            <div class="card__title"><a href="{{ partial "asset-path.html" $page | relURL }}">{{ .title }}</a></div>
             {{ with .tagline }}<div class="card__tagline">// {{ . }}</div>{{ end }}
             <p class="card__desc">{{ $content | markdownify }}</p>
             {{ with .links }}

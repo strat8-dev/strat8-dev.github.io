@@ -69,7 +69,9 @@ summaryLength = 30
     brandName = "strat8.dev"
 
   [params.hero]
-    fuseSubtitle = true      # "strat8.dev — Research & Development"
+    # false: the h1 is the name alone ("strat8.dev"); the subtitle renders as
+    # the "> " role line under it. true fuses it into the h1 with an em dash.
+    fuseSubtitle = false
     latestPosts = 3
 
   [params.footer]

@@ -5,20 +5,12 @@
 {{- partialCached "i18n-check.html" . site.Language.Lang -}}
 {{- $isHome := .IsHome -}}
 {{- $siteName := or site.Params.title site.Title -}}
-{{- $hero := partialCached "params-table.html" (dict "value" site.Params.hero "path" "[params.hero]") "hero" site.Language.Lang -}}
-{{- /* The home title carries the subtitle when there is one to carry. Two
-       separate things went wrong on the old one-line `cond`: a scalar
-       [params.hero] aborted every page in the site — `cond` evaluates both
-       branches, so the read happened even where the result was thrown away —
-       and a merely *absent* subtitle shipped as
-       `<title>Site — %!s(<nil>)</title>`, because Go's printf has no nil case
-       for %s. The second was the quieter of the two: it warns nothing, so
-       --panicOnWarning never saw it, and every site that skipped the param
-       published it. The site name alone is the fallback. */ -}}
+{{- /* The home title is the site name alone: the tab and the h1 say the same
+       thing, and neither carries the subtitle (it lives in the hero's role
+       line and the terminal's whoami). Subpages keep "Page · Site". */ -}}
 {{- $title := printf "%s · %s" .Title $siteName -}}
 {{- if $isHome -}}
   {{- $title = $siteName -}}
-  {{- with $hero.subtitle -}}{{- $title = printf "%s — %s" $siteName . -}}{{- end -}}
 {{- end -}}
 {{- /* The scalar-shaped params go through params-scalar.html for the reason its
        header spells out: plainify, relURL and absURL all cast to string, and a
