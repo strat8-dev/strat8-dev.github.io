@@ -1,0 +1,77 @@
+{{- /* Whether this section renders at all is sections.html's call, not this
+       file's — see it for the three gates. Expects a dict: last (bool). */ -}}
+{{- $projects := partialCached "params-table.html" (dict "value" site.Params.projects "path" "[params.projects]") "projects" site.Language.Lang -}}
+{{- $items := partialCached "params-list.html" (dict "value" $projects.items "path" "[params.projects] items" "maps" true) "projects.items" site.Language.Lang -}}
+<section id="projects" class="section{{ if .last }} section--last{{ end }}">
+  <div class="container">
+    <div class="section__head">
+      <h2><span class="cmt">//</span> {{ partial "t.html" "projects" }}</h2>
+      <span class="muted-note">— {{ printf "%02d" (len $items) }} {{ partial "t.html" "featured_repositories" }}</span>
+      <div class="rule"></div>
+    </div>
+    <div class="prompt">{{ partial "t.html" "prompt_projects" }}</div>
+
+    <div class="stack">
+      {{ range $items }}
+        {{- /* title and content reach urlize and markdownify, both of which cast
+               to string — a table in either aborted the build. Per entry, so no
+               single cache key can cover them; the entry is named in the path
+               instead, the way experience.html names one by its company. repo is
+               only ever printed and is left unguarded on purpose. */ -}}
+        {{- $named := printf "%v" (or .repo "<unnamed>") -}}
+        {{- $title := partial "params-scalar.html" (dict "value" .title "path" (printf "[params.projects] items %q title" $named)) -}}
+        {{- /* The title can name the entry from here on, but only now that it has
+               been through the guard — naming a broken entry by the broken value
+               reads as `items "map[a:1]" title must be a single value`. */ -}}
+        {{- $named = printf "%v" (or .repo $title "<unnamed>") -}}
+        {{- $content := partial "params-scalar.html" (dict "value" .content "path" (printf "[params.projects] items %q content" $named)) -}}
+        {{- $repo := .repo | default (urlize $title) -}}
+        {{- $lead := .language -}}
+        {{- if and (not $lead) .badges }}{{ $lead = index .badges 0 }}{{ end -}}
+        {{- $color := "#8c9384" -}}
+        {{- with $lead -}}
+          {{- if or (in . "Vue") (in . "Nuxt") }}{{ $color = "#42b883" }}
+          {{- else if in . "Type" }}{{ $color = "#3178c6" }}
+          {{- else if in . "React" }}{{ $color = "#61dafb" }}
+          {{- else if in . "Phaser" }}{{ $color = "#8b5cf6" }}
+          {{- else if in . "Svelte" }}{{ $color = "#ff3e00" }}
+          {{- else if in . "Node" }}{{ $color = "#83cd29" }}
+          {{- else if in . "Java" }}{{ $color = "#f0db4f" }}{{ end -}}
+        {{- end -}}
+        <article class="card">
+          <div class="card__bar">
+            <div class="card__meta-left">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="card__path">~/{{ $repo }}</span>
+            </div>
+            {{ with $lead }}<div class="card__meta"><span class="lang-dot" style="background:{{ $color }}"></span>{{ . }}</div>{{ end }}
+          </div>
+          <div class="card__body">
+            <div class="card__title">{{ .title }}</div>
+            {{ with .tagline }}<div class="card__tagline">// {{ . }}</div>{{ end }}
+            <p class="card__desc">{{ $content | markdownify }}</p>
+            {{ with .badges }}
+            <div class="hashtags">
+              {{ range . }}<span>#{{ . }}</span>{{ end }}
+            </div>
+            {{ end }}
+            <div class="links">
+              {{- $featuredLink := "" -}}
+              {{ with .featured }}{{ $featuredLink = .link }}<a href="{{ .link }}" target="_blank" rel="noopener noreferrer">→ {{ .name | lower }}</a>{{ end }}
+              {{ range .links }}
+                {{ if ne .url $featuredLink }}
+                  {{- $lbl := partial "t.html" "link_default" -}}
+                  {{- if in .icon "github" }}{{ $lbl = partial "t.html" "link_code" }}{{ end -}}
+                  {{- if in .icon "fa-link" }}{{ $lbl = partial "t.html" "link_site" }}{{ end -}}
+                  {{- if in .icon "book" }}{{ $lbl = partial "t.html" "link_docs" }}{{ end -}}
+                  {{- with .name }}{{ $lbl = . | lower }}{{ end -}}
+                  <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">→ {{ $lbl }}</a>
+                {{ end }}
+              {{ end }}
+            </div>
+          </div>
+        </article>
+      {{ end }}
+    </div>
+  </div>
+</section>

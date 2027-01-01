@@ -1,0 +1,167 @@
+{{- /* Warn once per language when the interface is not fully translated. It
+       lives here because head.html is the one partial every page goes through,
+       and partialCached on the language keeps it to one pass per language per
+       build rather than one per page. */ -}}
+{{- partialCached "i18n-check.html" . site.Language.Lang -}}
+{{- $isHome := .IsHome -}}
+{{- $siteName := or site.Params.title site.Title -}}
+{{- $hero := partialCached "params-table.html" (dict "value" site.Params.hero "path" "[params.hero]") "hero" site.Language.Lang -}}
+{{- /* The home title carries the subtitle when there is one to carry. Two
+       separate things went wrong on the old one-line `cond`: a scalar
+       [params.hero] aborted every page in the site — `cond` evaluates both
+       branches, so the read happened even where the result was thrown away —
+       and a merely *absent* subtitle shipped as
+       `<title>Site — %!s(<nil>)</title>`, because Go's printf has no nil case
+       for %s. The second was the quieter of the two: it warns nothing, so
+       --panicOnWarning never saw it, and every site that skipped the param
+       published it. The site name alone is the fallback. */ -}}
+{{- $title := printf "%s · %s" .Title $siteName -}}
+{{- if $isHome -}}
+  {{- $title = $siteName -}}
+  {{- with $hero.subtitle -}}{{- $title = printf "%s — %s" $siteName . -}}{{- end -}}
+{{- end -}}
+{{- /* The scalar-shaped params go through params-scalar.html for the reason its
+       header spells out: plainify, relURL and absURL all cast to string, and a
+       cast that fails aborts. head.html runs on every page, so [params.description]
+       written as [params.description] with keys under it was a whole site. */ -}}
+{{- $siteDesc := partialCached "params-scalar.html" (dict "value" site.Params.description "path" "[params.description]") "description" site.Language.Lang -}}
+{{- /* The palette resolves to one of five literals, which is what makes it safe
+       to build a filename out of. The default favicon is the one drawn in the
+       active palette, so a cyberpunk site does not fly a lime flag in the tab;
+       [params.favicon] still wins over it, the way it always did. */ -}}
+{{- $theme := partialCached "theme-palette.html" (dict) site.Language.Lang -}}
+{{- $themeFavicon := "favicon.svg" -}}
+{{- if ne $theme.palette "lime" -}}{{- $themeFavicon = printf "favicon-%s.svg" $theme.palette -}}{{- end -}}
+{{- $favicon := or (partialCached "params-scalar.html" (dict "value" site.Params.favicon "path" "[params.favicon]") "favicon" site.Language.Lang) $themeFavicon -}}
+{{- /* Normalised for the relURL below: a rooted "/favicon.svg" is rooted at the
+       *host*, so under a sub-path baseURL it dropped the sub-path and the tab
+       lost its icon in silence. asset-path.html carries the whole of it. The
+       theme's own default is already unrooted, so this is a no-op for it. */ -}}
+{{- $favicon = partial "asset-path.html" $favicon -}}
+{{- $desc := or .Description .Summary $siteDesc -}}
+{{- $desc = $desc | plainify | truncate 200 -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ or .Params.author $siteName }}">
+{{ hugo.Generator }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- if not (partial "aeo-indexable.html" .) }}
+<meta name="robots" content="noindex, nofollow">
+{{- end }}
+<link rel="icon" href="{{ $favicon | relURL }}" type="image/svg+xml">
+{{- /* The same argument as the favicon, one layer out: an amber site should not
+       hand the browser a lime address bar to draw around it. It is the palette's
+       --bg, or the [params.theme.colors] override of it when there is one. */ -}}
+<meta name="theme-color" content="{{ $theme.themeColor }}">
+
+{{/* hreflang alternates for translated pages */}}
+{{ range .AllTranslations -}}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{ end -}}
+
+{{/* Open Graph + Twitter */}}
+{{- $img := "" -}}
+{{- /* The page's own image is front matter, so it cannot share a cache key the
+       way the site-wide params can — and the page it names is the actionable
+       half of the warning anyway. */ -}}
+{{- $pageImg := partial "params-scalar.html" (dict "value" .Params.image "path" (printf "image in %s" .RelPermalink)) -}}
+{{- $ogImage := partialCached "params-scalar.html" (dict "value" site.Params.ogImage "path" "[params.ogImage]") "ogImage" site.Language.Lang -}}
+{{- /* Normalised for absURL the same way, and this one is the worst of the
+       three: the same param feeds og:image here and the banner in single.html,
+       so a rooted spelling broke twice on one page — and og:image only fails
+       *outside* the site, in someone else's link card, where the author never
+       sees it. */ -}}
+{{- with or $pageImg $ogImage }}{{ $img = partial "asset-path.html" . | absURL }}{{ end -}}
+<meta property="og:type" content="{{ cond $isHome "website" "article" }}">
+<meta property="og:title" content="{{ cond $isHome $siteName .Title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ $siteName }}">
+<meta property="og:locale" content="{{ replace (or site.Language.Locale "en") "-" "_" }}">
+{{- range .Translations }}
+<meta property="og:locale:alternate" content="{{ replace .Language.Locale "-" "_" }}">
+{{- end }}
+{{- with $img }}
+<meta property="og:image" content="{{ . }}">
+{{- end }}
+{{- if not $isHome }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- range .Params.tags }}<meta property="article:tag" content="{{ . }}">{{ end }}
+{{- end }}
+<meta name="twitter:card" content="{{ cond (ne $img "") "summary_large_image" "summary" }}">
+<meta name="twitter:title" content="{{ cond $isHome $siteName .Title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+{{- with $img }}<meta name="twitter:image" content="{{ . }}">{{ end }}
+{{- with site.Params.twitter }}<meta name="twitter:site" content="@{{ . }}">{{ end }}
+
+{{/* RSS */}}
+{{ range .AlternativeOutputFormats -}}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $siteName }}">
+{{ end -}}
+
+{{/* Fonts — self-hosted from static/fonts/, declared by the @font-face block
+     at the top of terminal.css, which is where the reasoning lives.
+
+     The preload is the half that cannot go in the stylesheet. A browser only
+     discovers a @font-face after it has downloaded and parsed the CSS that
+     declares it, and only requests the file after it has matched an element
+     to it, so the font still starts late — later than it did behind Google
+     Fonts, where the preconnects at least warmed the socket. This <link>
+     puts the request in the first round trip instead, which is possible now
+     precisely because the file is on this origin: preloading it while it
+     lived on fonts.gstatic.com would have meant guessing the hashed URL
+     that Google's CSS was going to name.
+
+     `crossorigin` is not optional and not about the origin. A font is always
+     fetched in CORS mode, so a preload without it is a *second*, separate
+     request in the browser's cache — the console says the resource was
+     preloaded but not used, and the page pays for the file twice.
+
+     Only latin is preloaded. latin-ext is declared with a unicode-range, so
+     a site that never writes those codepoints never asks for it; a site that
+     writes mostly Polish, Czech or Turkish is the case [params.fonts]
+     latinExt is for, and it moves that file into the first round trip too.
+     Guarded through params-table.html for the reason its header gives: the
+     read below would abort every page in the site if the param were a
+     scalar, and head.html is every page in the site. */}}
+{{- $fonts := partialCached "params-table.html" (dict "value" site.Params.fonts "path" "[params.fonts]") "fonts" site.Language.Lang -}}
+<link rel="preload" as="font" type="font/woff2" href="{{ "fonts/jetbrains-mono-v24-latin.woff2" | relURL }}" crossorigin>
+{{- if $fonts.latinExt }}
+<link rel="preload" as="font" type="font/woff2" href="{{ "fonts/jetbrains-mono-v24-latin-ext.woff2" | relURL }}" crossorigin>
+{{- end }}
+
+{{/* CSS — asset pipeline: minify + fingerprint in production */}}
+{{ with resources.Get "css/terminal.css" }}
+  {{ if hugo.IsProduction }}
+    {{ $css := . | minify | fingerprint "sha256" }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+  {{ else }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ end }}
+{{ end }}
+{{- /* [params.theme.colors], applied on top of whichever palette won.
+
+       This has to come after the stylesheet, and it has to be written as
+       `:root:root`. A palette is `:root[data-palette="…"]`, which is 0,2,0;
+       a plain `:root` is 0,1,0 and would lose to it — so overrides would have
+       worked on lime and silently done nothing on the other four, which is the
+       harder bug to notice of the two. Doubling the pseudo-class ties the
+       specificity and lets source order settle it, and it stays a tie no matter
+       what a project's own baseof.html does with the attribute.
+
+       Emitted only when there is something to emit: a site that names no colors
+       ships no extra bytes and no extra element. */ -}}
+{{- with $theme.css }}
+<style>:root:root{ {{ . | safeCSS }} }</style>
+{{- end }}
+
+{{/* JSON-LD — from the aeo-hugo module, which reads the page and the params
+     itself rather than being handed them. Publisher identity comes from
+     [params.aeo.publisher]: a component cannot know where a theme keeps its
+     hero or its social links, so the values this theme used to pass in are
+     restated there. See the AEO section of the README. */}}
+{{ partial "aeo-schema.html" . }}
+
+{{ if templates.Exists "partials/extend-head.html" }}{{ partial "extend-head.html" . }}{{ end }}

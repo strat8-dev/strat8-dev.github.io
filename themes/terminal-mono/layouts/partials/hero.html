@@ -1,0 +1,228 @@
+{{- /* Every table this file touches goes through params-table.html, and every
+       list through params-list.html, so the hero cannot disagree with
+       head.html or with the section partials about what a param is. The hero
+       renders on the home page of every language, and it reads four different
+       namespaces, so it was the single richest source of ways to abort a build.
+
+       Two of these are nested one level down — [params.hero.socialLinks] and
+       [params.about.skills] — and the guard on a parent says nothing about its
+       children, so both levels are read through the helper.
+
+       Lists are tested for being lists, never merely for truth: `first` does
+       not reject a string, it slices its bytes, so items = "Go" would type
+       `71 · 111` into the terminal rather than fail where a consumer sees it.
+
+       skills.enable is honoured here too, and has to be an explicit true — an
+       absent key counts as off, the reading about.html and sections.html have
+       always used — so the switch that hides the skills block inside the about
+       section also silences `cat stack.txt`, rather than hiding it in one place
+       and announcing it in the other. */ -}}
+{{- $lang := site.Language.Lang -}}
+{{- $hero := partialCached "params-table.html" (dict "value" site.Params.hero "path" "[params.hero]") "hero" $lang -}}
+{{- $loc := $hero.location -}}
+{{- $about := partialCached "params-table.html" (dict "value" site.Params.about "path" "[params.about]") "about" $lang -}}
+{{- $aboutSkills := partialCached "params-table.html" (dict "value" $about.skills "path" "[params.about.skills]") "about.skills" $lang -}}
+{{- $skills := slice -}}
+{{- if $aboutSkills.enable -}}
+  {{- $skills = partialCached "params-list.html" (dict "value" $aboutSkills.items "path" "[params.about.skills] items" "maps" false) "about.skills.items" $lang -}}
+{{- end -}}
+{{- $socialLinks := partialCached "params-table.html" (dict "value" $hero.socialLinks "path" "[params.hero.socialLinks]") "hero.socialLinks" $lang -}}
+{{- $icons := partialCached "params-list.html" (dict "value" $socialLinks.fontAwesomeIcons "path" "[params.hero.socialLinks] fontAwesomeIcons" "maps" true) "hero.socialLinks.fontAwesomeIcons" $lang -}}
+{{- $projects := partialCached "params-table.html" (dict "value" site.Params.projects "path" "[params.projects]") "projects" $lang -}}
+{{- $projectItems := partialCached "params-list.html" (dict "value" $projects.items "path" "[params.projects] items" "maps" true) "projects.items" $lang -}}
+{{- $contact := partialCached "params-table.html" (dict "value" site.Params.contact "path" "[params.contact]") "contact" $lang -}}
+{{- /* The hero is the page's header, not a section, so it is never in the plan
+       itself — but its call-to-action links at one, and a button pointing at a
+       section that does not render is the same dead anchor the nav used to
+       ship. */ -}}
+{{- $plan := partialCached "sections.html" . site.Language.Lang -}}
+{{- /* The headline's shape, and the line under it.
+
+       fuseSubtitle folds the subtitle into the <h1> — "Name — Subtitle", the
+       same pair head.html has always built for the <title> tag, and with the
+       same em dash so the two spellings of one headline cannot diverge. The
+       separate .hero__role line is what the subtitle would otherwise render as,
+       so it is dropped rather than left to repeat the h1 word for word.
+
+       The subtitle is read once, through the scalar guard, and the three places
+       that want it read that one value: the fused heading, the role line and the
+       terminal's data-role. It only became worth guarding when it reached the
+       <h1> — a table written there printed `map[a:1]` into the element a search
+       result quotes, and typed it into the terminal, without a word anywhere.
+
+       The switch goes through params-bool.html rather than spelling the rule out
+       again: an absent key is off, and anything that is not a boolean warns
+       instead of being guessed at. That is the reading `enable` gets in
+       sections.html, which keeps its own copy only because it predates the
+       partial.
+
+       A site that fuses without a subtitle to fuse gets its name alone — a
+       dangling em dash is the one output this must not produce — so the
+       subtitle is tested before the switch is allowed to stand.
+
+       tagline goes through the scalar guard because it reaches the page as
+       text; a table written here would otherwise abort the build on a param
+       whose whole job is to be one short line. Absent means the div is never
+       emitted, not that an empty one is. */ -}}
+{{- $subtitle := partialCached "params-scalar.html" (dict "value" $hero.subtitle "path" "[params.hero] subtitle") "hero.subtitle" $lang -}}
+{{- $fused := partialCached "params-bool.html" (dict "value" $hero.fuseSubtitle "path" "[params.hero] fuseSubtitle" "default" false) "hero.fuseSubtitle" $lang -}}
+{{- if not $subtitle -}}{{- $fused = false -}}{{- end -}}
+{{- $tagline := partialCached "params-scalar.html" (dict "value" $hero.tagline "path" "[params.hero] tagline") "hero.tagline" $lang -}}
+{{- /* The intro line, and the one way to be rid of it.
+
+       `default` fires on an empty string, so `intro = ""` used to render the
+       theme's "hi, my name is" rather than nothing, and a site had no way to
+       drop the line at all. That became a real mismatch once the headline could
+       fuse: "hi, my name is" reads as an introduction to a name, and the fused
+       h1 is a name *and* a job title, which is not what anyone is called.
+
+       isset separates the two states `default` cannot — absent, which still
+       gets the theme's string, from written-and-empty, which now means no line.
+       Same shape params.hero.latestPosts uses to keep a configured 0 from being
+       read as "unset". */ -}}
+{{- $intro := partial "t.html" "hero_intro" -}}
+{{- if isset $hero "intro" -}}
+  {{- $intro = partialCached "params-scalar.html" (dict "value" $hero.intro "path" "[params.hero] intro") "hero.intro" $lang -}}
+{{- end -}}
+
+{{- $hasProjects := in $plan.order "projects" -}}
+{{- /* The terminal's two remaining commands follow the plan the same way the
+       button does. Each one is built into a variable rather than inline, because
+       an empty value is what tells terminal.js to skip the command entirely —
+       the rule `ls ~/blog --latest` has always followed — and because the line
+       count below has to know which commands will render. */ -}}
+{{- $stackOut := "" -}}
+{{- if in $plan.order "about" -}}
+  {{- with $skills -}}{{- $stackOut = delimit (first 6 .) " · " -}}{{- end -}}
+{{- end -}}
+{{- $projectsOut := "" -}}
+{{- if $hasProjects -}}
+  {{- $names := slice -}}
+  {{- range $projectItems -}}
+    {{- /* Same guard projects.html puts on the same param, and deliberately the
+           same warning text: the terminal lists the repositories the cards below
+           render, so a mistyped title is one mistake, not two. */ -}}
+    {{- $named := printf "%v" (or .repo "<unnamed>") -}}
+    {{- $title := partial "params-scalar.html" (dict "value" .title "path" (printf "[params.projects] items %q title" $named)) -}}
+    {{- $names = $names | append (printf "%s/" (.repo | default (urlize $title))) -}}
+  {{- end -}}
+  {{- $projectsOut = delimit $names "   " -}}
+{{- end -}}
+{{- /* The newest posts, listed by the terminal's `ls ~/blog --latest`. Empty when
+       the language has no posts, so the command is skipped entirely rather than
+       printing an empty listing. site.RegularPages is scoped per language, so the
+       PT home lists PT posts on its own. params.hero.latestPosts sets how many;
+       0 turns the whole thing off. */ -}}
+{{- /* `default` would swallow a configured 0, since Hugo counts it as empty —
+       hence isset, the same way nav.html reads params.navbar.showBlog. try()
+       keeps a non-numeric value from taking the build down with a template
+       error; the warning still stops CI, which runs --panicOnWarning. */ -}}
+{{- $n := 3 -}}
+{{- with $hero -}}
+  {{- if isset . "latestposts" -}}
+    {{- $parsed := try (int .latestPosts) -}}
+    {{- with $parsed.Err -}}
+      {{- warnf "params.hero.latestPosts is not a number (%v) — falling back to 3" . -}}
+    {{- else -}}
+      {{- $n = $parsed.Value -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $posts := slice -}}
+{{- if gt $n 0 -}}
+  {{- /* Sorted explicitly: Hugo's default page order is Weight first, so on a
+         site that weights its posts `first` would hand back the lowest weights
+         — which is how a command called --latest ends up printing the oldest
+         posts and dropping the newest. */ -}}
+  {{- range first $n (sort (where site.RegularPages "Section" "blogs") "Date" "desc") -}}
+    {{- /* Shared with post-card.html, so the home and the blog listing can never
+           name the same post differently. */ -}}
+    {{- $name := partial "post-filename.html" . -}}
+    {{- /* Title-derived names run longer than the file slugs they replace, and a
+           name that wraps puts its tail in the date column and breaks the listing
+           out of its `ls` shape. Cut the stem, keep the extension; the untruncated
+           title is still the link's accessible name. RuneCount, not len, so an
+           accented name is not measured in bytes and cut short. */ -}}
+    {{- if gt (strings.RuneCount $name) 36 -}}
+      {{- $name = printf "%s…" (substr $name 0 35) -}}
+    {{- end -}}
+    {{- /* No usable name means no readable link text, so skip rather than ship
+           an anchor called ".md". */ -}}
+    {{- if $name -}}
+      {{- $posts = $posts | append (dict
+            "d" (cond .Date.IsZero "" (.Date | time.Format "2006-01-02"))
+            "f" (printf "%s.md" $name)
+            "t" .LinkTitle
+            "u" .RelPermalink) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- /* How tall the terminal will be once terminal.js has typed it out, in lines,
+       so the box can reserve the space instead of growing under the reader. Each
+       command contributes its own line plus an output line and a blank one; the
+       blog block adds its command and a trailing blank around the posts; the
+       final prompt is the last line. The count has to be built here because only
+       the template knows which commands will render — a constant in the CSS was
+       right only while all three always did. */ -}}
+{{- $lines := 4 -}}
+{{- if $stackOut -}}{{- $lines = add $lines 3 -}}{{- end -}}
+{{- if $projectsOut -}}{{- $lines = add $lines 3 -}}{{- end -}}
+{{- with $posts -}}{{- $lines = add $lines (add 2 (len .)) -}}{{- end -}}
+<section id="top" class="container">
+  <div class="hero">
+
+    {{/* terminal — filled by js/terminal.js from the data-* attributes (degrades to empty without JS) */}}
+    <div class="term">
+      <div class="term__bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="term__title">{{ site.Params.terminalUser | default "adams@portfolio" }}: ~</span>
+      </div>
+      <pre id="hero-term" class="term__body" aria-label="{{ partial "t.html" "aria_terminal" }}"
+        style="--hero-lines:{{ $lines }}"
+        data-user="{{ site.Params.terminalUser | default "adams@portfolio" }}"
+        data-name="{{ site.Params.title }}"
+        data-role="{{ $subtitle }}"
+        data-loc="{{ $loc }}"
+        data-stack="{{ $stackOut }}"
+        data-projects="{{ $projectsOut }}"
+        data-posts="{{ $posts | jsonify }}"></pre>
+    </div>
+
+    {{/* identity */}}
+    <div class="hero__id fadeup">
+      {{ with $intro }}<div class="hero__intro">// {{ . }}</div>
+      {{ end -}}
+      {{ if $fused }}<h1>{{ site.Params.title }} &mdash; {{ $subtitle }}</h1>
+      {{ else }}<h1>{{ site.Params.title }}</h1>
+      {{- /* `with`, not an unconditional line: a site with no subtitle at all used
+           to ship `<div class="hero__role">&gt; </div>`, an orphan chevron under
+           the name. Harmless-looking until fuseSubtitle gave that state a second
+           way in — a site that fuses without a subtitle falls back to this
+           shape, and "the name alone" has to mean the name alone. */}}
+      {{ with $subtitle }}<div class="hero__role">&gt; {{ . }}</div>
+      {{ end }}{{ end -}}
+      {{ with $tagline }}<div class="hero__tagline">{{ . }}</div>{{ end }}
+      <p class="hero__bio">{{ $hero.content }}</p>
+
+      <div class="btn-row">
+        {{ if $hasProjects }}<a class="btn btn--solid" href="#projects">{{ partial "t.html" "view_projects" }} →</a>{{ end }}
+        {{ with $contact.btnLink }}<a class="btn btn--ghost" href="{{ . }}">{{ partial "t.html" "email" }}</a>{{ end }}
+      </div>
+
+      <div class="social">
+        {{ range $i, $s := $icons }}
+          {{- $label := (partial "t.html" "link_default") -}}
+          {{- $ext := true -}}
+          {{- if in $s.icon "github" }}{{ $label = "github" }}{{ end -}}
+          {{- if in $s.icon "linkedin" }}{{ $label = "linkedin" }}{{ end -}}
+          {{- if in $s.icon "twitter" }}{{ $label = "twitter" }}{{ end -}}
+          {{- if or (in $s.icon "x-twitter") (eq $s.icon "fab fa-x-twitter") }}{{ $label = "x" }}{{ end -}}
+          {{- if in $s.icon "envelope" }}{{ $label = (partial "t.html" "email") }}{{ $ext = false }}{{ end -}}
+          {{ if $i }}<span class="sep" aria-hidden="true">·</span>{{ end }}
+          <a href="{{ $s.url }}"{{ if $ext }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $label }}</a>
+        {{ end }}
+      </div>
+    </div>
+
+  </div>
+</section>

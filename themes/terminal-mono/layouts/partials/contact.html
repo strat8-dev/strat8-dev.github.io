@@ -1,0 +1,18 @@
+{{- /* Whether this section renders at all is sections.html's call, not this
+       file's — see it for the three gates. Expects a dict: last (bool).
+       section--last used to be hardcoded here, which was fine only while
+       contact was guaranteed to be last. It no longer is. */ -}}
+{{- $contact := partialCached "params-table.html" (dict "value" site.Params.contact "path" "[params.contact]") "contact" site.Language.Lang -}}
+<section id="contact" class="section{{ if .last }} section--last{{ end }}">
+  <div class="container">
+    <div class="contact-box">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="inner">
+        <div class="prompt" style="margin-bottom:12px">{{ partial "t.html" "prompt_contact" }}</div>
+        <h2>{{ $contact.title | default (partial "t.html" "contact_title") }}</h2>
+        <p>{{ $contact.content }}</p>
+        {{ with $contact.btnLink }}<a class="btn btn--solid" href="{{ . }}">[ {{ $contact.btnName | default (partial "t.html" "contact_btn") }} ]</a>{{ end }}
+      </div>
+    </div>
+  </div>
+</section>
