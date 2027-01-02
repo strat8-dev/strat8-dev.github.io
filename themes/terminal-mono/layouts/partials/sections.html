@@ -25,8 +25,8 @@
        Nothing here may print: this partial returns a value, so every action is
        whitespace-trimmed. An untrimmed line breaks `return`. */ -}}
 
-{{- $known := slice "about" "projects" "research" "experience" "contact" -}}
-{{- $defaultOrder := slice "projects" "research" "about" "experience" "contact" -}}
+{{- $known := slice "about" "workbench" "experience" "contact" -}}
+{{- $defaultOrder := slice "workbench" "about" "experience" "contact" -}}
 {{- $empty := dict -}}
 
 {{- /* ---- the section params, normalised -------------------------------------
@@ -103,19 +103,12 @@
 {{- end -}}
 {{- $filled = merge $filled (dict "about" $has) -}}
 {{- $has = false -}}
-{{- with index $params "projects" -}}
-  {{- with partialCached "params-list.html" (dict "value" .items "path" "[params.projects] items" "maps" true) "projects.items" site.Language.Lang -}}
+{{- with index $params "workbench" -}}
+  {{- with partialCached "params-list.html" (dict "value" .items "path" "[params.workbench] items" "maps" true) "workbench.items" site.Language.Lang -}}
     {{- $has = true -}}
   {{- end -}}
 {{- end -}}
-{{- $filled = merge $filled (dict "projects" $has) -}}
-{{- $has = false -}}
-{{- with index $params "research" -}}
-  {{- with partialCached "params-list.html" (dict "value" .items "path" "[params.research] items" "maps" true) "research.items" site.Language.Lang -}}
-    {{- $has = true -}}
-  {{- end -}}
-{{- end -}}
-{{- $filled = merge $filled (dict "research" $has) -}}
+{{- $filled = merge $filled (dict "workbench" $has) -}}
 {{- $has = false -}}
 {{- with index $params "experience" -}}
   {{- with partialCached "params-list.html" (dict "value" .items "path" "[params.experience] items" "maps" true) "experience.items" site.Language.Lang -}}
@@ -193,7 +186,7 @@
          rather than keeping an empty one, leaving site.Menus itself empty. */ -}}
   {{- $raw = slice
         (dict "id" "about"      "name" "" "url" "#about"      "page" false "hide" false)
-        (dict "id" "projects"   "name" "" "url" "#projects"   "page" false "hide" false)
+        (dict "id" "workbench"  "name" "" "url" "#workbench"  "page" false "hide" false)
         (dict "id" "experience" "name" "" "url" "#experience" "page" false "hide" false)
         (dict "id" "blog"       "name" "" "url" $blog         "page" false "hide" false)
         (dict "id" "contact"    "name" "" "url" "#contact"    "page" false "hide" false) -}}

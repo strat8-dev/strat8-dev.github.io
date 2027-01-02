@@ -228,13 +228,14 @@ const POSTS = [
   { d: '2026-03-12', f: 'migrando-o-trailhead-para-o-nuxt-3.md', t: 'Migrando o Trailhead para o Nuxt 3', u: '/pt/blogs/trailhead-nuxt-3/' },
   { d: '2026-02-27', f: 'programação-e-café.md', t: 'Programação e Café', u: '/pt/blogs/programacao/' },
 ];
-const BASE = { user: 'a@b', name: 'N', role: 'R', loc: 'L', stack: 'S', projects: 'p/' };
+const BASE = { user: 'a@b', name: 'N', role: 'R', loc: 'L', stack: 'S',
+               workbench: JSON.stringify([{ f: 'p/', u: '/workbench/p/' }]) };
 
 const checks = [];
 const check = (name, fn) => checks.push([name, fn]);
 
 check('lists one link per post, with the post URL', () => {
-  const { html } = run({ ...BASE, posts: JSON.stringify(POSTS) });
+  const { html } = run({ ...BASE, workbench: '', posts: JSON.stringify(POSTS) });
   const hrefs = [...html.matchAll(/<a href="([^"]*)"/g)].map((m) => m[1]);
   return hrefs.length === 2 && hrefs[0] === POSTS[0].u && hrefs[1] === POSTS[1].u;
 });
@@ -398,7 +399,7 @@ check('null payload does not crash the script', () => {
 
 check('the other three commands still render', () => {
   const { html } = run({ ...BASE, posts: '[]' });
-  return html.includes('whoami') && html.includes('cat stack.txt') && html.includes('ls projects/');
+  return html.includes('whoami') && html.includes('cat stack.txt') && html.includes('ls workbench/');
 });
 
 /* A command with nothing under it is not typed at all — the rule the blog
@@ -407,25 +408,25 @@ check('the other three commands still render', () => {
    over-eager skip would empty the terminal and every check here would agree. */
 check('an empty stack drops cat stack.txt', () => {
   const { html } = run({ ...BASE, stack: '', posts: '[]' });
-  return !html.includes('cat stack.txt') && html.includes('ls projects/');
+  return !html.includes('cat stack.txt') && html.includes('ls workbench/');
 });
 
-check('empty projects drops ls projects/', () => {
-  const { html } = run({ ...BASE, projects: '', posts: '[]' });
-  return !html.includes('ls projects/') && html.includes('cat stack.txt');
+check('empty workbench drops ls workbench/', () => {
+  const { html } = run({ ...BASE, workbench: '', posts: '[]' });
+  return !html.includes('ls workbench/') && html.includes('cat stack.txt');
 });
 
 check('with nothing to list, only whoami and the trailing prompt are typed', () => {
-  const { html } = run({ ...BASE, stack: '', projects: '', posts: '[]' });
+  const { html } = run({ ...BASE, stack: '', workbench: '', posts: '[]' });
   // Asserted as the whole script, not as three absences: an extra blank line or
   // a stray prompt is exactly the kind of thing `includes` would not notice.
   return html.replace(/<[^>]*>/g, '') === 'a@b:~$ whoami\nN — R · L\n\na@b:~$ ';
 });
 
 check('the blog listing still renders when the other two are gone', () => {
-  const { html } = run({ ...BASE, stack: '', projects: '', posts: JSON.stringify(POSTS) });
+  const { html } = run({ ...BASE, stack: '', workbench: '', posts: JSON.stringify(POSTS) });
   return html.includes('ls ~/blog --latest') && html.includes('migrando-o-trailhead-para-o-nuxt-3.md') &&
-    !html.includes('cat stack.txt') && !html.includes('ls projects/');
+    !html.includes('cat stack.txt') && !html.includes('ls workbench/');
 });
 
 check('a post with no date renders without a date column', () => {
@@ -434,7 +435,7 @@ check('a post with no date renders without a date column', () => {
 });
 
 check('reduced motion renders the links immediately', () => {
-  const { done, tail, html } = run({ ...BASE, posts: JSON.stringify(POSTS) }, { reduceMotion: true, runTimers: false });
+  const { done, tail, html } = run({ ...BASE, workbench: '', posts: JSON.stringify(POSTS) }, { reduceMotion: true, runTimers: false });
   return (html.match(/<a href=/g) || []).length === 2 && tail.innerHTML === '' && done.rebuilds === 1;
 });
 
@@ -468,7 +469,11 @@ const SITE = {
   role: 'Front-End Developer',
   loc: 'Berlin, Germany',
   stack: 'JavaScript · Vue.js · React · HTML5 · CSS3 · SASS',
-  projects: 'trailhead/   neon-drift/   sprint-deck/',
+  workbench: JSON.stringify([
+    { f: 'trailhead/', u: '/workbench/trailhead/' },
+    { f: 'neon-drift/', u: '/workbench/neon-drift/' },
+    { f: 'sprint-deck/', u: '/workbench/sprint-deck/' },
+  ]),
   posts: JSON.stringify([
     { d: '2026-03-12', f: 'migrating-trailhead-to-nuxt-3.md', t: 'Migrating Trailhead to Nuxt 3', u: '/blogs/trailhead-nuxt-3/' },
     { d: '2026-02-27', f: 'generating-chiptune-audio-with-the-….md', t: 'Generating chiptune audio with the Web Audio API', u: '/blogs/chiptune-web-audio-api/' },
@@ -498,7 +503,7 @@ check('a filename too long for the whole row is split, not counted once', () => 
   // date, two spaces, a 32-character filename — takes three rows: the date, then
   // the filename broken 26 + 6. Seven logical lines, nine rows.
   const one = { d: '2026-03-12', f: 'migrating-trailhead-to-nuxt-3.md', t: 'T', u: '/u/' };
-  const { lines } = run({ ...BASE, stack: '', projects: '', posts: JSON.stringify([one]) },
+  const { lines } = run({ ...BASE, stack: '', workbench: '', posts: JSON.stringify([one]) },
     { width: 260, char: 10 });
   return lines === '9';
 });
@@ -533,7 +538,7 @@ check('a full-width glyph costs two cells, not one', () => {
   // two rows and the terminal is five. Counted in code units it is 23 cells, the
   // line fits, and the script hands back the template's own 4 — nothing reserved.
   const jp = { user: 'a@b', name: '東京都渋谷区在住', role: 'フロントエンド開発者です',
-    loc: '', stack: '', projects: '', posts: '[]' };
+    loc: '', stack: '', workbench: '', posts: '[]' };
   return run(jp, PHONE).lines === '5';
 });
 
@@ -543,7 +548,7 @@ check('the cursor is given a place on the line it comes to rest on', () => {
   // fills the row exactly: with the cursor it wraps, without it the last line
   // costs one row and the terminal is 5 rather than 6.
   const long = { user: 'a'.repeat(16), name: 'N', role: 'R', loc: '', stack: '',
-    projects: '', posts: '[]' };
+    workbench: '', posts: '[]' };
   return run(long, { width: 200, char: 10 }).lines === '6';
 });
 

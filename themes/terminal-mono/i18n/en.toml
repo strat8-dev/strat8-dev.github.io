@@ -3,10 +3,8 @@
 # nav + section labels
 [about]
 other = "about"
-[projects]
-other = "projects"
-[research]
-other = "research"
+[workbench]
+other = "workbench"
 [experience]
 other = "experience"
 [contact]
@@ -33,20 +31,12 @@ other = "Language"
 # hero
 [hero_intro]
 other = "hi, my name is"
-[view_projects]
-other = "view projects"
+[view_workbench]
+other = "view workbench"
 
-# projects
-[featured_repositories]
-other = "featured repositories"
-[prompt_projects]
-other = "$ ls ~/projects --featured"
-
-# research
-[research_note]
-other = "papers & whitepapers"
-[prompt_research]
-other = "$ ls ~/research --papers"
+# workbench
+[prompt_workbench]
+other = "$ ls ~/workbench --all"
 [link_code]
 other = "code"
 [link_site]

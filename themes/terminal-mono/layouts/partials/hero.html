@@ -28,8 +28,8 @@
 {{- end -}}
 {{- $socialLinks := partialCached "params-table.html" (dict "value" $hero.socialLinks "path" "[params.hero.socialLinks]") "hero.socialLinks" $lang -}}
 {{- $icons := partialCached "params-list.html" (dict "value" $socialLinks.fontAwesomeIcons "path" "[params.hero.socialLinks] fontAwesomeIcons" "maps" true) "hero.socialLinks.fontAwesomeIcons" $lang -}}
-{{- $projects := partialCached "params-table.html" (dict "value" site.Params.projects "path" "[params.projects]") "projects" $lang -}}
-{{- $projectItems := partialCached "params-list.html" (dict "value" $projects.items "path" "[params.projects] items" "maps" true) "projects.items" $lang -}}
+{{- $workbench := partialCached "params-table.html" (dict "value" site.Params.workbench "path" "[params.workbench]") "workbench" $lang -}}
+{{- $workbenchItems := partialCached "params-list.html" (dict "value" $workbench.items "path" "[params.workbench] items" "maps" true) "workbench.items" $lang -}}
 {{- $contact := partialCached "params-table.html" (dict "value" site.Params.contact "path" "[params.contact]") "contact" $lang -}}
 {{- /* The hero is the page's header, not a section, so it is never in the plan
        itself — but its call-to-action links at one, and a button pointing at a
@@ -85,7 +85,7 @@
   {{- $intro = partialCached "params-scalar.html" (dict "value" $hero.intro "path" "[params.hero] intro") "hero.intro" $lang -}}
 {{- end -}}
 
-{{- $hasProjects := in $plan.order "projects" -}}
+{{- $hasWorkbench := in $plan.order "workbench" -}}
 {{- /* The terminal's two remaining commands follow the plan the same way the
        button does. Each one is built into a variable rather than inline, because
        an empty value is what tells terminal.js to skip the command entirely —
@@ -95,24 +95,24 @@
 {{- if in $plan.order "about" -}}
   {{- with $skills -}}{{- $stackOut = delimit (first 6 .) " · " -}}{{- end -}}
 {{- end -}}
-{{- $projectsOut := "" -}}
-{{- if $hasProjects -}}
+{{- $workbenchOut := "" -}}
+{{- if $hasWorkbench -}}
   {{- $entries := slice -}}
-  {{- range $projectItems -}}
-    {{- /* Same guard projects.html puts on the same param, and deliberately the
-           same warning text: the terminal lists the repositories the cards below
+  {{- range $workbenchItems -}}
+    {{- /* Same guard workbench.html puts on the same param, and deliberately
+           the same warning text: the terminal lists the work the cards below
            render, so a mistyped title is one mistake, not two. */ -}}
-    {{- $named := printf "%v" (or .repo "<unnamed>") -}}
-    {{- $title := partial "params-scalar.html" (dict "value" .title "path" (printf "[params.projects] items %q title" $named)) -}}
-    {{- $repo := .repo | default (urlize $title) -}}
-    {{- /* A JSON entry per repository, the shape data-posts uses: the listing
-           is links, and the URL is the one the card resolves to, so terminal
-           and card cannot point at different pages. */ -}}
+    {{- $named := printf "%v" (or .slug "<unnamed>") -}}
+    {{- $title := partial "params-scalar.html" (dict "value" .title "path" (printf "[params.workbench] items %q title" $named)) -}}
+    {{- $slug := .slug | default (urlize $title) -}}
+    {{- /* A JSON entry per piece of work, the shape data-posts uses: the
+           listing is links, and the URL is the one the card resolves to, so
+           terminal and card cannot point at different pages. */ -}}
     {{- $page := .url -}}
-    {{- if not $page }}{{ $page = printf "/projects/%s/" $repo }}{{ end -}}
-    {{- $entries = $entries | append (dict "f" (printf "%s/" $repo) "u" $page) -}}
+    {{- if not $page }}{{ $page = printf "/workbench/%s/" $slug }}{{ end -}}
+    {{- $entries = $entries | append (dict "f" (printf "%s/" $slug) "u" $page) -}}
   {{- end -}}
-  {{- if $entries }}{{- $projectsOut = jsonify $entries -}}{{- end -}}
+  {{- if $entries }}{{- $workbenchOut = jsonify $entries -}}{{- end -}}
 {{- end -}}
 {{- /* The newest posts, listed by the terminal's `ls ~/blog --latest`. Empty when
        the language has no posts, so the command is skipped entirely rather than
@@ -172,7 +172,7 @@
        right only while all three always did. */ -}}
 {{- $lines := 4 -}}
 {{- if $stackOut -}}{{- $lines = add $lines 3 -}}{{- end -}}
-{{- if $projectsOut -}}{{- $lines = add $lines 3 -}}{{- end -}}
+{{- if $workbenchOut -}}{{- $lines = add $lines 3 -}}{{- end -}}
 {{- with $posts -}}{{- $lines = add $lines (add 2 (len .)) -}}{{- end -}}
 <section id="top" class="container">
   <div class="hero">
@@ -190,7 +190,7 @@
         data-role="{{ $subtitle }}"
         data-loc="{{ $loc }}"
         data-stack="{{ $stackOut }}"
-        data-projects="{{ $projectsOut }}"
+        data-workbench="{{ $workbenchOut }}"
         data-posts="{{ $posts | jsonify }}"></pre>
     </div>
 
@@ -211,7 +211,7 @@
       <p class="hero__bio">{{ $hero.content }}</p>
 
       <div class="btn-row">
-        {{ if $hasProjects }}<a class="btn btn--solid" href="#projects">{{ partial "t.html" "view_projects" }} →</a>{{ end }}
+        {{ if $hasWorkbench }}<a class="btn btn--solid" href="#workbench">{{ partial "t.html" "view_workbench" }} →</a>{{ end }}
         {{ with $contact.btnLink }}<a class="btn btn--ghost" href="{{ . }}">{{ partial "t.html" "email" }}</a>{{ end }}
       </div>
 

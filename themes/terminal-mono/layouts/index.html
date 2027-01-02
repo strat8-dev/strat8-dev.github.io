@@ -10,6 +10,6 @@
   {{- $plan := partialCached "sections.html" . site.Language.Lang }}
   {{ partial "hero.html" . }}
   {{- range $plan.order }}
-  {{ $ctx := dict "last" (eq . $plan.last) }}{{ if eq . "projects" }}{{ partial "projects.html" $ctx }}{{ else if eq . "research" }}{{ partial "research.html" $ctx }}{{ else if eq . "about" }}{{ partial "about.html" $ctx }}{{ else if eq . "experience" }}{{ partial "experience.html" $ctx }}{{ else if eq . "contact" }}{{ partial "contact.html" $ctx }}{{ end }}
+  {{ $ctx := dict "last" (eq . $plan.last) }}{{ if eq . "workbench" }}{{ partial "workbench.html" $ctx }}{{ else if eq . "about" }}{{ partial "about.html" $ctx }}{{ else if eq . "experience" }}{{ partial "experience.html" $ctx }}{{ else if eq . "contact" }}{{ partial "contact.html" $ctx }}{{ end }}
   {{- end }}
 {{ end }}

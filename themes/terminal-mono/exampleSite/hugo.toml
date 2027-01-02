@@ -54,8 +54,8 @@ summaryLength = 30
 #  its link.
 #
 #  Delete the whole block and the theme falls back to what it did before the
-#  two were connected: the nav in its own default order (about, projects,
-#  experience, blog, contact) and the page in the layout's (projects, about,
+#  two were connected: the nav in its own default order (about, workbench,
+#  experience, blog, contact) and the page in the layout's (workbench, about,
 #  experience, contact). The two defaults are different lists, and defining a
 #  menu is what makes them agree.
 #
@@ -66,7 +66,7 @@ summaryLength = 30
 #  Set `name` to override the label with a literal string — it always wins
 #  over the translation, and disables translation for that entry.
 #
-#  Known sections are about, projects, experience and contact. Any other
+#  Known sections are about, workbench, experience and contact. Any other
 #  identifier (blog, an external link) is nav-only. The hero is the page's
 #  header, not a section: it is always first.
 #
@@ -76,7 +76,7 @@ summaryLength = 30
 #      showInNav = false      # keep the section, drop only its nav link
 #
 #    [params.sections]
-#      order = ["about", "projects", "experience", "contact"]
+#      order = ["about", "workbench", "experience", "contact"]
 #                             # the escape hatch: this wins for the page while
 #                             # the nav keeps following the menu
 #
@@ -86,8 +86,8 @@ summaryLength = 30
 #  it is kept because it is the natural place to flip to false.
 # ============================================================
 [[menu.main]]
-  identifier = "projects"
-  url = "#projects"        # anchors resolve against the language's home
+  identifier = "workbench"
+  url = "#workbench"       # anchors resolve against the language's home
   weight = 10
 [[menu.main]]
   identifier = "about"
@@ -353,38 +353,38 @@ Right now I'm sharpening my skills in React, GraphQL and testing (TDD) in JavaSc
           date = "2021 — 2022"
           content = "Componentized screens, integrated REST/GraphQL APIs and wrote automated tests."
 
-    [languages.en.params.projects]
-      [[languages.en.params.projects.items]]
+    [languages.en.params.workbench]
+      [[languages.en.params.workbench.items]]
+        slug = "trailhead"
         title = "Trailhead"
-        repo = "trailhead"
-        language = "Vue / Nuxt"
+        kind = "Vue / Nuxt"
         tagline = "collaborative trail map for hikers"
         content = "Find hiking groups by region, day, time, level and pace on an interactive map. Migrated to Nuxt 3 with a *wayfinding* redesign and two themes (light/dark)."
         badges = ["nuxt", "vue", "leaflet", "graphql", "typescript"]
-        [languages.en.params.projects.items.featured]
+        [languages.en.params.workbench.items.featured]
           name = "demo"
           link = "https://trailhead.example"
-        [[languages.en.params.projects.items.links]]
+        [[languages.en.params.workbench.items.links]]
           icon = "fab fa-github"
           url = "https://github.com/robinvale/trailhead"
-      [[languages.en.params.projects.items]]
+      [[languages.en.params.workbench.items]]
+        slug = "neon-drift"
         title = "Neon Drift"
-        repo = "neon-drift"
-        language = "TypeScript"
+        kind = "TypeScript"
         tagline = "retro 8-bit arcade game"
         content = "Collect coins, dodge specters and clear stages. Arcade physics, chiptune audio generated via the Web Audio API and CRT screen effects."
         badges = ["phaser3", "typescript", "vite", "tailwind"]
-        [[languages.en.params.projects.items.links]]
+        [[languages.en.params.workbench.items.links]]
           icon = "fab fa-github"
           url = "https://github.com/robinvale/neon-drift"
-      [[languages.en.params.projects.items]]
+      [[languages.en.params.workbench.items]]
+        slug = "sprint-deck"
         title = "Sprint Deck"
-        repo = "sprint-deck"
-        language = "Vue 3"
+        kind = "Vue 3"
         tagline = "real-time planning poker for agile teams"
         content = "Interactive table with live voting over WebSockets, customizable decks, consensus stats and history with charts."
         badges = ["vue3", "socketio", "pinia", "typescript"]
-        [[languages.en.params.projects.items.links]]
+        [[languages.en.params.workbench.items.links]]
           icon = "fab fa-github"
           url = "https://github.com/robinvale/sprint-deck"
 
@@ -438,37 +438,37 @@ Atualmente estou me aperfeiçoando em React, GraphQL e testes (TDD) em JavaScrip
           date = "2021 — 2022"
           content = "Componentização de telas, integração com APIs REST/GraphQL e escrita de testes automatizados."
 
-    [languages.pt.params.projects]
-      [[languages.pt.params.projects.items]]
+    [languages.pt.params.workbench]
+      [[languages.pt.params.workbench.items]]
+        slug = "trailhead"
         title = "Trailhead"
-        repo = "trailhead"
-        language = "Vue / Nuxt"
+        kind = "Vue / Nuxt"
         tagline = "mapa colaborativo de trilhas para caminhantes"
         content = "Encontre grupos de caminhada por região, dia, horário, nível e ritmo num mapa interativo. Migração para Nuxt 3 com redesign de direção *wayfinding* e dois temas (claro/escuro)."
         badges = ["nuxt", "vue", "leaflet", "graphql", "typescript"]
-        [languages.pt.params.projects.items.featured]
+        [languages.pt.params.workbench.items.featured]
           name = "demo"
           link = "https://trailhead.example"
-        [[languages.pt.params.projects.items.links]]
+        [[languages.pt.params.workbench.items.links]]
           icon = "fab fa-github"
           url = "https://github.com/robinvale/trailhead"
-      [[languages.pt.params.projects.items]]
+      [[languages.pt.params.workbench.items]]
+        slug = "neon-drift"
         title = "Neon Drift"
-        repo = "neon-drift"
-        language = "TypeScript"
+        kind = "TypeScript"
         tagline = "jogo retro arcade 8-bit"
         content = "Colete moedas, desvie de espectros e avance de fase. Física Arcade, áudio chiptune gerado via Web Audio API e efeitos CRT na tela."
         badges = ["phaser3", "typescript", "vite", "tailwind"]
-        [[languages.pt.params.projects.items.links]]
+        [[languages.pt.params.workbench.items.links]]
           icon = "fab fa-github"
           url = "https://github.com/robinvale/neon-drift"
-      [[languages.pt.params.projects.items]]
+      [[languages.pt.params.workbench.items]]
+        slug = "sprint-deck"
         title = "Sprint Deck"
-        repo = "sprint-deck"
-        language = "Vue 3"
+        kind = "Vue 3"
         tagline = "planning poker em tempo real para times ágeis"
         content = "Mesa interativa com votação ao vivo via WebSockets, baralhos customizáveis, estatísticas de consenso e histórico com gráficos."
         badges = ["vue3", "socketio", "pinia", "typescript"]
-        [[languages.pt.params.projects.items.links]]
+        [[languages.pt.params.workbench.items.links]]
           icon = "fab fa-github"
           url = "https://github.com/robinvale/sprint-deck"

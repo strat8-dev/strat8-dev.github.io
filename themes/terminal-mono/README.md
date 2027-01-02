@@ -119,7 +119,7 @@ terminal-mono/
       _markup/                # render hooks (heading, image, link)
     partials/
       head.html  schema.html  nav.html  footer.html  lang-switch.html
-      hero.html  projects.html  about.html  experience.html  contact.html
+      hero.html  workbench.html  about.html  experience.html  contact.html
       post-card.html  pager.html
   i18n/                      # en.toml (default + fallback for every language), pt.toml
   static/
@@ -135,8 +135,8 @@ terminal-mono/
 |---|---|
 | Brand/nav | `params.title`, `params.navbar.brandName`, `params.navbar.showBlog` (optional), `params.terminalUser`; the nav links **and** the section order come from [`[[menu.main]]`](#the-menu-and-the-sections) (optional) |
 | Hero | `params.hero.intro/subtitle/location/content`, `params.hero.socialLinks.fontAwesomeIcons[]`, [`fuseSubtitle`/`tagline`](#the-shape-of-the-headline) |
-| Hero — terminal | builds "whoami / cat stack.txt / ls projects/" from `title`, `subtitle`, skills and projects; adds [`ls ~/blog --latest`](#latest-posts-in-the-hero-terminal) when the language has posts — `params.hero.latestPosts` (optional, default 3). Each command follows the section that owns its data, so a command with nothing to print is not typed at all — `whoami` excepted, which always runs: `cat stack.txt` needs `about` to render **and** `skills.enable = true`, `ls projects/` needs `projects` to render (see [the menu and the sections](#the-menu-and-the-sections)) |
-| Projects | `params.projects.items[]` → `title`, `repo`, `language`, `tagline`, `content`, `badges[]`, `featured{name,link}`, `links[]{icon,url,name}`; `params.projects.enable` (optional) |
+| Hero — terminal | builds "whoami / cat stack.txt / ls workbench/" from `title`, `subtitle`, skills and workbench items; adds [`ls ~/blog --latest`](#latest-posts-in-the-hero-terminal) when the language has posts — `params.hero.latestPosts` (optional, default 3). Each command follows the section that owns its data, so a command with nothing to print is not typed at all — `whoami` excepted, which always runs: `cat stack.txt` needs `about` to render **and** `skills.enable = true`, `ls workbench/` needs `workbench` to render (see [the menu and the sections](#the-menu-and-the-sections)) |
+| Workbench | the one section for everything put out — systems, demos, whitepapers, research notes. `params.workbench.items[]` → `slug` (identity; the page lives at `/workbench/<slug>/` unless an explicit `url` wins), `kind` (what the work is), `year` (optional), `title`, `tagline`, `content`, `image` (optional), `badges[]`, `featured{name,link}`, `links[]{icon,url,name}`; `params.workbench.enable` (optional). The kind and, when set, the year dress the card's meta row; each item's page is `content/workbench/<slug>.md` |
 | About + skills | `params.about.content` (markdown), `params.about.skills.items[]` gated by `params.about.skills.enable` (required — an absent key counts as off, and silences the hero's `cat stack.txt` with the block); `params.about.enable` (optional — the section, not the skills block) |
 | Experience | `params.experience.items[]` → `company`, `jobs[]{name, date (optional), content}`; `params.experience.enable` (optional) |
 | Contact | `params.contact.title/content/btnName/btnLink`; `params.contact.enable` (optional) |
@@ -230,7 +230,7 @@ A section renders when all three of these say yes:
 | The index | `[[menu.main]]` (or `params.sections.order`) | its block is not there |
 | The content | the section's own params | you filled nothing in |
 
-The four sections are `about`, `projects`, `experience` and `contact`. The hero
+The four sections are `about`, `workbench`, `experience` and `contact`. The hero
 is the page's header rather than a section: always first, not movable, not
 removable. Any other identifier — `blog`, an external link — is nav-only.
 
@@ -239,7 +239,7 @@ removable. Any other identifier — `blog`, an external link — is nav-only.
 | Section | Has content when |
 |---|---|
 | `about` | `content` is set, or `skills.enable` with a non-empty `skills.items` |
-| `projects` | `items` is not empty |
+| `workbench` | `items` is not empty |
 | `experience` | `items` is not empty |
 | `contact` | any of `title`, `content`, `btnLink` |
 
@@ -253,8 +253,8 @@ Hugo's native menu, sorted by `weight`:
 
 ```toml
 [[menu.main]]
-  identifier = "projects"
-  url = "#projects"     # anchors resolve against the language's home
+  identifier = "workbench"
+  url = "#workbench"    # anchors resolve against the language's home
   weight = 10
 [[menu.main]]
   identifier = "about"
@@ -270,12 +270,12 @@ Hugo's native menu, sorted by `weight`:
   weight = 40
 ```
 
-The home page now renders `projects`, `about`, `contact` in that order, and the
+The home page now renders `workbench`, `about`, `contact` in that order, and the
 nav lists them with the blog in between.
 
 Omit `[[menu.main]]` entirely and nothing changes from before this feature
-existed: the nav falls back to `about, projects, experience, blog, contact` and
-the page to `projects, about, experience, contact`. The two defaults are not the
+existed: the nav falls back to `about, workbench, experience, blog, contact` and
+the page to `workbench, about, experience, contact`. The two defaults are not the
 same list, and they stay that way — defining a menu is what makes them agree.
 
 #### 2. Remove a section
@@ -333,7 +333,7 @@ each language defines `[languages.<lang>.menu.main]`. Labels resolve from the
 
 ```toml
 [params.sections]
-  order = ["about", "projects", "experience", "contact"]
+  order = ["about", "workbench", "experience", "contact"]
 ```
 
 This beats the menu for the page while the nav keeps following the menu. It is
@@ -434,7 +434,7 @@ separate steps, and it is worth knowing which is which:
      locale = "es-ES"     # likewise `languageCode`; sets <html lang> and og:locale
      weight = 3
      [languages.es.params]
-       # title, description, hero, about, experience, projects, contact …
+       # title, description, hero, about, experience, workbench, contact …
    ```
 
    Everything the theme does per language follows from that, with nothing else to write:
@@ -472,7 +472,7 @@ missing, and which ones, named up to twelve at a time. A key written as `other =
 counts as missing: a blank label is the failure the warning exists to make visible.
 
 Your own `i18n/en.toml` is merged over the theme's, key by key, the same way the
-translation lookup itself merges — so a site that renames `projects` to `work` in English
+translation lookup itself merges — so a site that renames `workbench` to `work` in English
 gets `work` in the languages falling back to English too, and the strings it did not
 override keep coming from the theme. If that file cannot be parsed, the build says so and
 keeps the theme's English rather than failing.

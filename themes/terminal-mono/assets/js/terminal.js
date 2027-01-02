@@ -120,7 +120,7 @@
 
   /* Every other command whose output is empty is not typed at all — the rule the
      blog listing below has always followed, applied to the other two. Without it
-     a site that has no skills or no projects, or that turned those sections off,
+     a site that has no skills or no workbench, or that turned those sections off,
      still got the command and a blank line under it. */
   if (stack) {
     segs.push(s(prompt, C.prompt), s(':~$ ', C.sep), s('cat stack.txt\n', C.cmd),
@@ -129,12 +129,12 @@
   /* JSON like data-posts: each entry is a filename paired with the page URL the
      card below it links to, so the listing is links, and the "skip the command
      when empty" rule stands as before — only an empty array skips it. */
-  var projects = [];
-  try { projects = JSON.parse(d.projects || '[]'); } catch (e) { projects = []; }
-  if (!Array.isArray(projects)) projects = [];
-  if (projects.length) {
-    segs.push(s(prompt, C.prompt), s(':~$ ', C.sep), s('ls projects/\n', C.cmd));
-    projects.forEach(function (p, i) {
+  var workbench = [];
+  try { workbench = JSON.parse(d.workbench || '[]'); } catch (e) { workbench = []; }
+  if (!Array.isArray(workbench)) workbench = [];
+  if (workbench.length) {
+    segs.push(s(prompt, C.prompt), s(':~$ ', C.sep), s('ls workbench/\n', C.cmd));
+    workbench.forEach(function (p, i) {
       /* The gaps are their own segments: a link must never swallow the spaces
          around it, the rule the blog listing keeps with its newlines. */
       if (i) segs.push(s('   ', C.out2));
