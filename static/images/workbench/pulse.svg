@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500">
+  <defs>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffffff" opacity="0.025"/>
+    </pattern>
+    <radialGradient id="glow" cx="46%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#ffb000" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#ffb000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="500" fill="#0c0906"/>
+  <rect width="1200" height="500" fill="url(#glow)"/>
+  <!-- measurement grid -->
+  <g stroke="#241a0e" stroke-width="1" fill="none">
+    <path d="M100 0 V500 M200 0 V500 M300 0 V500 M400 0 V500 M500 0 V500 M600 0 V500 M700 0 V500 M800 0 V500 M900 0 V500 M1000 0 V500 M1100 0 V500"/>
+    <path d="M0 50 H1200 M0 112 H1200 M0 175 H1200 M0 238 H1200 M0 300 H1200 M0 362 H1200 M0 425 H1200"/>
+  </g>
+  <!-- baseline the wave rides on -->
+  <path d="M0 285 H1200" stroke="#3a2a12" stroke-width="1" stroke-dasharray="4 6" fill="none"/>
+  <!-- the pulse, glow pass then core pass -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 285 L150 285 L185 270 L220 296 L280 278 L350 286 L430 282 L470 284 L495 210 L520 95 L548 62 L575 310 L600 175 L625 255 L665 284 L750 288 L800 272 L850 290 L930 280 L1010 284 L1090 276 L1200 282" stroke="#ffb000" stroke-width="10" opacity="0.22"/>
+    <path d="M0 285 L150 285 L185 270 L220 296 L280 278 L350 286 L430 282 L470 284 L495 210 L520 95 L548 62 L575 310 L600 175 L625 255 L665 284 L750 288 L800 272 L850 290 L930 280 L1010 284 L1090 276 L1200 282" stroke="#ffb000" stroke-width="3"/>
+  </g>
+  <!-- drop line from the spike peak -->
+  <path d="M548 70 V460" stroke="#ffb000" stroke-width="1" stroke-dasharray="3 7" opacity="0.35" fill="none"/>
+  <!-- sample markers -->
+  <g fill="#0c0906" stroke="#ffb000" stroke-width="2">
+    <circle cx="548" cy="62" r="5.5"/>
+    <circle cx="600" cy="175" r="5.5"/>
+    <circle cx="185" cy="270" r="4.5"/>
+  </g>
+  <!-- tick marks on the left edge -->
+  <g stroke="#6b4406" stroke-width="2">
+    <path d="M0 62 H14 M0 175 H14 M0 285 H14 M0 398 H14"/>
+  </g>
+  <!-- stray dots -->
+  <g fill="#8a5a00">
+    <circle cx="1140" cy="80" r="2.5"/>
+    <circle cx="60" cy="440" r="2.5"/>
+    <circle cx="1080" cy="420" r="2"/>
+  </g>
+  <rect width="1200" height="500" fill="url(#scan)"/>
+</svg>
