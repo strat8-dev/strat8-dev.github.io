@@ -5,7 +5,7 @@
       demos, whitepapers, research notes — the kind of a piece of work is its
       own field, not a separate section. The slug is the entry's identity (a
       whitepaper has no repository to stand in for it), the meta carries the
-      kind and, when set, the year, and an explicit url wins over the page
+      kind, and an explicit url wins over the page
       derived from the slug. */ -}}
 {{- $workbench := partialCached "params-table.html" (dict "value" site.Params.workbench "path" "[params.workbench]") "workbench" site.Language.Lang -}}
 {{- $items := partialCached "params-list.html" (dict "value" $workbench.items "path" "[params.workbench] items" "maps" true) "workbench.items" site.Language.Lang -}}
@@ -36,7 +36,6 @@
         {{- if not $page }}{{ $page = printf "/workbench/%s/" $slug }}{{ end -}}
         {{- $meta := slice -}}
         {{- with .kind -}}{{- $meta = $meta | append . -}}{{- end -}}
-        {{- with .year -}}{{- $meta = $meta | append . -}}{{- end -}}
         <article class="card">
           <div class="card__bar">
             <div class="card__meta-left">

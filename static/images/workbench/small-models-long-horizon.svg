@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500">
+  <defs>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffffff" opacity="0.025"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="52%" r="55%">
+      <stop offset="0%" stop-color="#ffb000" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#ffb000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="500" fill="#0c0906"/>
+  <rect width="1200" height="500" fill="url(#glow)"/>
+  <!-- faint grid -->
+  <g stroke="#241a0e" stroke-width="1" fill="none">
+    <path d="M100 0 V500 M300 0 V500 M500 0 V500 M700 0 V500 M900 0 V500 M1100 0 V500"/>
+    <path d="M0 100 H1200 M0 200 H1200 M0 300 H1200 M0 400 H1200"/>
+  </g>
+  <!-- baseline the curves run over: the task horizon, steps left to right -->
+  <path d="M100 430 H1100" stroke="#3a2a12" stroke-width="1" stroke-dasharray="4 6" fill="none"/>
+  <!-- frontier model: expensive from the start, and flat -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M100 150 L350 143 L600 136 L850 129 L1100 121" stroke="#6b4406" stroke-width="9" opacity="0.18"/>
+    <path d="M100 150 L350 143 L600 136 L850 129 L1100 121" stroke="#6b4406" stroke-width="2.5"/>
+  </g>
+  <!-- small model: cheap while the task is short, then it bends up and crosses -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M100 388 L240 372 L400 352 L540 324 L640 288 L720 232 L790 158 L850 118 L950 92 L1100 76" stroke="#ffb000" stroke-width="10" opacity="0.22"/>
+    <path d="M100 388 L240 372 L400 352 L540 324 L640 288 L720 232 L790 158 L850 118 L950 92 L1100 76" stroke="#ffb000" stroke-width="3"/>
+  </g>
+  <!-- one marker per step of the long-horizon task -->
+  <g fill="#0c0906" stroke="#ffb000" stroke-width="2">
+    <circle cx="240" cy="372" r="4"/>
+    <circle cx="400" cy="352" r="4"/>
+    <circle cx="540" cy="324" r="4"/>
+    <circle cx="640" cy="288" r="4"/>
+    <circle cx="720" cy="232" r="4"/>
+    <circle cx="950" cy="92" r="4"/>
+  </g>
+  <!-- where the small model stops winning -->
+  <path d="M832 140 V430" stroke="#ffb000" stroke-width="1" stroke-dasharray="3 7" opacity="0.35" fill="none"/>
+  <circle cx="832" cy="130" r="6" fill="#0c0906" stroke="#ffb000" stroke-width="2.5"/>
+  <!-- tick marks on the left edge -->
+  <g stroke="#6b4406" stroke-width="2">
+    <path d="M0 100 H14 M0 200 H14 M0 300 H14 M0 400 H14"/>
+  </g>
+  <!-- stray dots -->
+  <g fill="#8a5a00">
+    <circle cx="1140" cy="80" r="2.5"/>
+    <circle cx="60" cy="440" r="2.5"/>
+    <circle cx="1080" cy="420" r="2"/>
+  </g>
+  <rect width="1200" height="500" fill="url(#scan)"/>
+</svg>

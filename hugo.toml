@@ -108,7 +108,7 @@ summaryLength = 30
     # The workbench is the one section for everything we put out: systems and
     # demos, whitepapers, research notes — anything. Each item is a card on the
     # home page that opens the work's own page at /workbench/<slug>/.
-    # kind says what the work is; year, image, badges and links are all optional.
+    # kind says what the work is; image, badges and links are all optional.
     # Three items for now — two systems and one research note. The home page
     # shows every configured item; the hero terminal lists only the top three
     # (first 3 of this order), so more can be added without growing the line.
@@ -138,8 +138,8 @@ summaryLength = 30
       [[languages.en.params.workbench.items]]
         slug = "small-models-long-horizon"
         kind = "research note"
-        year = "2026"
         title = "Small Models on Long-Horizon Tasks"
+        image = "/images/workbench/small-models-long-horizon.svg"
         tagline = "where the small models actually bend"
         content = "An evaluation of small open-weight models across tasks that run for minutes rather than milliseconds. We chart where cost per useful action beats the frontier models — and where it silently does not."
 

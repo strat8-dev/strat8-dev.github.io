@@ -19,7 +19,7 @@ Hugo site for strat8.dev, deployed to GitHub Pages by `.github/workflows/deploy.
 
 ## Content model
 
-- Homepage sections (hero, workbench, contact) are **data in `hugo.toml`** under `[languages.en.params.*]`, not content pages. The workbench is the one section for everything we put out — systems, demos, whitepapers, research notes, anything. Adding a workbench item = an item in `params.workbench.items` (fields: `slug`, `kind`, optional `year`, `title`, `tagline`, `content`, optional `image`, `badges`, `links`, `url`) + a page `content/workbench/<slug>.md` + an image `static/images/workbench/<slug>.svg` only when the item has one.
+- Homepage sections (hero, workbench, contact) are **data in `hugo.toml`** under `[languages.en.params.*]`, not content pages. The workbench is the one section for everything we put out — systems, demos, whitepapers, research notes, anything. Adding a workbench item = an item in `params.workbench.items` (fields: `slug`, `kind`, `title`, `tagline`, `content`, optional `image`, `badges`, `links`, `url`) + a page `content/workbench/<slug>.md` + an image `static/images/workbench/<slug>.svg` only when the item has one.
 - `[[menu.main]]` order = nav order = home-page section render order. Every entry except blog is an in-page anchor (`#workbench`, `#contact`); blog links to the real `/blogs/` section.
 - Front matter is TOML (`+++`); fields in use: `title`, `date`, `draft`, `image`, `badges`. New files default to `draft = true` (`archetypes/default.md`) — flip it or the page won't publish.
 - `content/workbench/_index.md` sets `build.list = "never"` and `build.render = "never"` deliberately: `/workbench/` does not exist on purpose — the homepage is the listing. Do not add a workbench list page.

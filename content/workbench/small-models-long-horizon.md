@@ -1,5 +1,6 @@
 +++
 title = "Small Models on Long-Horizon Tasks"
+image = "/images/workbench/small-models-long-horizon.svg"
 badges = ["research note", "2026"]
 +++
 
