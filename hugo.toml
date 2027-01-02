@@ -109,18 +109,10 @@ summaryLength = 30
     # demos, whitepapers, research notes — anything. Each item is a card on the
     # home page that opens the work's own page at /workbench/<slug>/.
     # kind says what the work is; year, image, badges and links are all optional.
+    # Three items for now — two systems and one research note. The home page
+    # shows every configured item; the hero terminal lists only the top three
+    # (first 3 of this order), so more can be added without growing the line.
     [languages.en.params.workbench]
-      [[languages.en.params.workbench.items]]
-        slug = "octo"
-        kind = "system"
-        title = "octo"
-        image = "/images/workbench/octo.svg"
-        tagline = "the in-house control plane"
-        content = "The service mesh and job scheduler that runs the research fleet: multi-tenant, queue-aware, and built so a failed experiment costs minutes of engineer time, not an afternoon."
-        badges = ["rust", "tokio", "grpc", "kubernetes"]
-        [[languages.en.params.workbench.items.links]]
-          icon = "fab fa-github"
-          url = "https://github.com/strat8-dev"
       [[languages.en.params.workbench.items]]
         slug = "lattice"
         kind = "system"
@@ -144,26 +136,12 @@ summaryLength = 30
           icon = "fab fa-github"
           url = "https://github.com/strat8-dev"
       [[languages.en.params.workbench.items]]
-        slug = "latency-budgets"
-        kind = "whitepaper"
-        year = "2026"
-        title = "Latency Budgets for Agentic Pipelines"
-        tagline = "what a request really costs when it fans out"
-        content = "A worked method for budgeting and observing end-to-end latency when a single request fans out into many model calls, retries and tool executions. Includes a reference implementation and the failure modes that break naive p95 accounting."
-      [[languages.en.params.workbench.items]]
         slug = "small-models-long-horizon"
         kind = "research note"
         year = "2026"
         title = "Small Models on Long-Horizon Tasks"
         tagline = "where the small models actually bend"
         content = "An evaluation of small open-weight models across tasks that run for minutes rather than milliseconds. We chart where cost per useful action beats the frontier models — and where it silently does not."
-      [[languages.en.params.workbench.items]]
-        slug = "reproducible-research"
-        kind = "whitepaper"
-        year = "2025"
-        title = "Reproducible ML Research as a Build Problem"
-        tagline = "treat the notebook like a source tree"
-        content = "Our internal standard for research that a person who was not there can re-run: pinned environments, sealed data, and a diff-able record of every decision. Written so a two-person team can adopt it on a Tuesday."
 
     [languages.en.params.contact]
       title = "Let's talk?"

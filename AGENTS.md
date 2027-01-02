@@ -6,7 +6,7 @@ Hugo site for strat8.dev, deployed to GitHub Pages by `.github/workflows/deploy.
 
 - Dev server: `hugo server` → http://localhost:1313
 - Build (same as CI): `hugo --gc --minify`
-- Verify AEO after building: `python3 themes/aeo-hugo/scripts/check_aeo.py public` (plain Python 3). Baseline on main: 6 complaints, all "breadcrumb before the last has no item" on the workbench pages. More than that means you broke something.
+- Verify AEO after building: `python3 themes/aeo-hugo/scripts/check_aeo.py public` (plain Python 3). Baseline on main: 3 complaints, all "breadcrumb before the last has no item" on the workbench pages. More than that means you broke something.
 - Locally installed Hugo is non-extended and works fine: theme CSS is plain, no Sass needed. Themes require ≥ 0.158.
 
 ## AEO wiring (all of this fails silently — the build stays green)

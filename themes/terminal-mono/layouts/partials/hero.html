@@ -95,10 +95,15 @@
 {{- if in $plan.order "about" -}}
   {{- with $skills -}}{{- $stackOut = delimit (first 6 .) " · " -}}{{- end -}}
 {{- end -}}
+{{- /* The listing is the top three items, first 3 of the configured order:
+      a `ls` of a directory grows the line past the box it types in, and the
+      cards below show everything the terminal only samples. The cap lives
+      here rather than in terminal.js because that is where the list is
+      built — the script types whatever it is given. */ -}}
 {{- $workbenchOut := "" -}}
 {{- if $hasWorkbench -}}
   {{- $entries := slice -}}
-  {{- range $workbenchItems -}}
+  {{- range first 3 $workbenchItems -}}
     {{- /* Same guard workbench.html puts on the same param, and deliberately
            the same warning text: the terminal lists the work the cards below
            render, so a mistyped title is one mistake, not two. */ -}}
